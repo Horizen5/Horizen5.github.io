@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
     <title>我的工具</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -135,12 +136,12 @@
             font-size: 22px; flex-shrink: 0;
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
-        .tool-icon.sleep { background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2)); }
-        .tool-icon.totp { background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(56, 189, 248, 0.2)); }
-        .tool-icon.resume { background: linear-gradient(135deg, rgba(61, 107, 125, 0.2), rgba(91, 143, 163, 0.2)); }
-        .tool-icon.tphx { background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(244, 114, 182, 0.2)); }
-        .tool-icon.txtmoji { background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.2)); }
-        .tool-icon.txtmoji img { width: 30px; height: 30px; object-fit: contain; }
+        .tool-icon svg { width: 24px; height: 24px; }
+        .tool-icon.sleep { background: rgba(99, 102, 241, 0.14); border-color: rgba(99, 102, 241, 0.28); color: #a5b4fc; }
+        .tool-icon.totp { background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.28); color: #67e8f9; }
+        .tool-icon.resume { background: rgba(91, 143, 163, 0.15); border-color: rgba(91, 143, 163, 0.3); color: #93c5fd; }
+        .tool-icon.tphx { background: rgba(236, 72, 153, 0.14); border-color: rgba(236, 72, 153, 0.28); color: #f9a8d4; }
+        .tool-icon.txtmoji { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.28); color: #6ee7b7; }
 
         .tool-info { flex: 1; min-width: 0; }
         .tool-name {
@@ -216,7 +217,7 @@
     <div class="top-bar">
         <a href="index.html" class="back-btn" title="返回主页">&#8592;</a>
         <h1>我的工具</h1>
-        <span class="count" id="toolCount">2 个工具</span>
+        <span class="count" id="toolCount">5 个工具</span>
     </div>
 
     <div class="main-content">
@@ -224,7 +225,9 @@
             <!-- 睡眠时间计算器 -->
             <a href="tools/sleep-calculator.html" class="tool-card">
                 <div class="tool-card-header">
-                    <div class="tool-icon sleep">&#127769;</div>
+                    <div class="tool-icon sleep">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </div>
                     <div class="tool-info">
                         <div class="tool-name">睡眠时间计算器</div>
                         <div class="tool-desc">根据科学睡眠周期，计算最佳入睡与起床时间，帮助你获得更高质量的睡眠。</div>
@@ -241,7 +244,9 @@
             <!-- 2FA 验证器 -->
             <a href="tools/totp-authenticator.html" class="tool-card">
                 <div class="tool-card-header">
-                    <div class="tool-icon totp">&#128737;</div>
+                    <div class="tool-icon totp">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
                     <div class="tool-info">
                         <div class="tool-name">2FA 验证器</div>
                         <div class="tool-desc">基于 TOTP 标准的双因素验证码生成器，输入密钥即时生成验证码，不留存任何数据。</div>
@@ -258,7 +263,9 @@
             <!-- 简历制作工具 -->
             <a href="tools/resume-builder.html" class="tool-card">
                 <div class="tool-card-header">
-                    <div class="tool-icon resume">&#128196;</div>
+                    <div class="tool-icon resume">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8 16h8M8 19h5"/></svg>
+                    </div>
                     <div class="tool-info">
                         <div class="tool-name">简历制作工具</div>
                         <div class="tool-desc">自助填写简历信息，实时预览效果，支持主题配色切换与照片上传，一键导出 A4 尺寸 PDF。</div>
@@ -274,7 +281,9 @@
             <!-- 图片混淆加密工具 -->
             <a href="tools/tphx/" class="tool-card">
                 <div class="tool-card-header">
-                    <div class="tool-icon tphx">&#128247;</div>
+                    <div class="tool-icon tphx">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>
+                    </div>
                     <div class="tool-info">
                         <div class="tool-name">图片混淆加密</div>
                         <div class="tool-desc">本地运行的图片混淆/加密工具，多种混淆模式，纯浏览器处理、不上传、保护隐私。</div>
@@ -290,7 +299,9 @@
             <!-- 文本加密为 Emoji 工具 -->
             <a href="tools/txtmoji/" class="tool-card">
                 <div class="tool-card-header">
-                    <div class="tool-icon txtmoji"><img src="tools/txtmoji/favicon.ico" alt="Txtmoji"></div>
+                    <div class="tool-icon txtmoji">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.5"/></svg>
+                    </div>
                     <div class="tool-info">
                         <div class="tool-name">Txtmoji 文本加密</div>
                         <div class="tool-desc">把文本配合密码加密成一串 Emoji，也能凭密码解密还原；纯浏览器本地运行、不上传服务器。</div>

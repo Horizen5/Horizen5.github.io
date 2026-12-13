@@ -7,6 +7,7 @@
     <meta name="keywords" content="Horizen5, 全栈开发, React, Rust, Tauri, Python">
     <title>Horizen5 - 高级全栈开发者</title>
     
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -190,6 +191,10 @@
         /* 导航栏主题切换按钮的浅色样式 */
         html.light-mode .global-theme-toggle { background: rgba(255,255,255,0.85); border-color: rgba(0,0,0,0.1); color: #475569 !important; }
         html.light-mode .global-theme-toggle:hover { background: rgba(0,0,0,0.05); color: #0f172a !important; }
+        html.light-mode .tool-ico-indigo { color: #4f46e5 !important; }
+        html.light-mode .tool-ico-cyan { color: #0891b2 !important; }
+        html.light-mode .proj-ico-box { background: rgba(15, 23, 42, 0.05) !important; border-color: rgba(15, 23, 42, 0.1) !important; color: #0284c7 !important; }
+        html.light-mode .brand-mark-bg { fill: #0f172a; }
     </style>
     <script>
         // Check local storage for theme early to prevent FOUC
@@ -211,7 +216,13 @@
     <!-- 导航栏 -->
     <nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-5 md:px-6 py-3 md:py-4 flex justify-between items-center">
-            <a href="#home" class="text-2xl font-black tracking-tighter flex items-center gap-2 group">
+            <a href="#home" class="text-2xl font-black tracking-tighter flex items-center gap-2.5 group">
+                <svg class="w-7 h-7 flex-shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect class="brand-mark-bg" width="64" height="64" rx="16" fill="#0B1120"/>
+                    <path d="M12 17H18.5V29H26.5V17H33V47H26.5V35H18.5V47H12V17Z" fill="#F8FAFC"/>
+                    <path d="M37 17H52V23H43V28.5H48C50.7614 28.5 53 30.7386 53 33.5V38.5H46.5V34.5H37V17Z" fill="#F8FAFC"/>
+                    <rect x="37" y="41.5" width="16" height="5.5" rx="2" fill="#00F0FF"/>
+                </svg>
                 <span class="text-white">Horizen<span class="text-slate-500">5</span></span>
             </a>
             
@@ -293,13 +304,13 @@
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-6 w-full px-4 sm:px-0 reveal" style="transition-delay: 0.5s;">
                     <!-- Primary Button (Neon Glow style) -->
                     <a href="#projects" class="group relative px-8 py-4 w-full sm:w-auto bg-white text-dark font-bold rounded-lg overflow-hidden flex items-center justify-center transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                         浏览项目
                     </a>
                     
                     <!-- Secondary Button (Glass Outline style) -->
                     <a href="blog.html" class="group px-8 py-4 w-full sm:w-auto rounded-lg border border-white/20 bg-white/5 backdrop-blur-sm text-white font-medium hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5 text-slate-300 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                        <svg class="w-5 h-5 text-slate-300 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                         进入知识库
                     </a>
                 </div>
@@ -325,8 +336,8 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <!-- Project 1 -->
                     <article class="premium-card rounded-2xl p-8 flex flex-col h-full reveal" style="transition-delay: 0.1s;">
-                        <div class="w-12 h-12 mb-6 flex items-center justify-center">
-                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"></path></svg>
+                        <div class="w-12 h-12 mb-6 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary proj-ico-box">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15l3-3 3 3"/></svg>
                         </div>
                         <h3 class="text-2xl font-bold mb-3 text-white tracking-tight">Mi Notes Exporter</h3>
                         <p class="text-slate-400 mb-8 flex-grow leading-relaxed">
@@ -338,14 +349,14 @@
                         </div>
                         <a href="https://github.com/Horizen5/mi-notes-exporter" target="_blank" class="text-white text-sm font-semibold inline-flex items-center hover:text-primary transition-colors group uppercase tracking-wider">
                             查看源码 
-                            <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                         </a>
                     </article>
 
                     <!-- Project 2 -->
                     <article class="premium-card rounded-2xl p-8 flex flex-col h-full reveal" style="transition-delay: 0.2s;">
-                        <div class="w-12 h-12 mb-6 flex items-center justify-center">
-                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                        <div class="w-12 h-12 mb-6 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary proj-ico-box">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>
                         </div>
                         <h3 class="text-2xl font-bold mb-3 text-white tracking-tight">高级个人主页</h3>
                         <p class="text-slate-400 mb-8 flex-grow leading-relaxed">
@@ -357,14 +368,14 @@
                         </div>
                         <a href="https://github.com/Horizen5/Horizen5.github.io" target="_blank" class="text-white text-sm font-semibold inline-flex items-center hover:text-primary transition-colors group uppercase tracking-wider">
                             查看源码 
-                            <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                         </a>
                     </article>
 
                     <!-- Project 3 -->
                     <article class="premium-card rounded-2xl p-8 flex flex-col h-full reveal" style="transition-delay: 0.3s;">
-                        <div class="w-12 h-12 mb-6 flex items-center justify-center">
-                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <div class="w-12 h-12 mb-6 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary proj-ico-box">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M9 11l2 2 4-4"/></svg>
                         </div>
                         <h3 class="text-2xl font-bold mb-3 text-white tracking-tight">AI 智能工具矩阵</h3>
                         <p class="text-slate-400 mb-8 flex-grow leading-relaxed">
@@ -375,7 +386,7 @@
                             <span class="text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300">PyTorch</span>
                         </div>
                         <span class="text-primary text-sm font-semibold inline-flex items-center uppercase tracking-wider">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
                             开发中...
                         </span>
                     </article>
@@ -397,9 +408,9 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <!-- Tool 1: Sleep Calculator -->
                     <a href="tools/sleep-calculator.html" class="premium-card rounded-2xl p-8 flex flex-col h-full reveal group" style="transition-delay: 0.1s;">
-                        <div class="w-14 h-14 mb-6 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center">
-                            <svg class="w-7 h-7 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
+                        <div class="w-12 h-12 mb-6 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-300 tool-ico-indigo">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                             </svg>
                         </div>
                         <h3 class="text-2xl font-bold mb-3 text-white tracking-tight group-hover:text-primary transition-colors">睡眠时间计算器</h3>
@@ -419,9 +430,10 @@
 
                     <!-- Tool 2: 2FA Authenticator -->
                     <a href="tools/totp-authenticator.html" class="premium-card rounded-2xl p-8 flex flex-col h-full reveal group" style="transition-delay: 0.2s;">
-                        <div class="w-14 h-14 mb-6 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-white/10 flex items-center justify-center">
-                            <svg class="w-7 h-7 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+                        <div class="w-12 h-12 mb-6 rounded-xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-cyan-300 tool-ico-cyan">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="M9 12l2 2 4-4"/>
                             </svg>
                         </div>
                         <h3 class="text-2xl font-bold mb-3 text-white tracking-tight group-hover:text-primary transition-colors">2FA 验证器</h3>
@@ -462,11 +474,17 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
                     <!-- Frontend -->
                     <div class="space-y-8 reveal" style="transition-delay: 0.1s;">
-                        <h3 class="text-xl font-bold mb-6 text-white uppercase tracking-widest border-b border-white/10 pb-4">前端开发</h3>
+                        <h3 class="text-xl font-bold mb-6 text-white uppercase tracking-widest border-b border-white/10 pb-4 flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            前端开发
+                        </h3>
                         
                         <div class="skill-item">
                             <div class="flex justify-between mb-3">
-                                <span class="text-sm font-semibold text-slate-300 tracking-wide">React / TypeScript</span>
+                                <span class="text-sm font-semibold text-slate-300 tracking-wide inline-flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10l3 2-3 2"/><path d="M13 14h3"/></svg>
+                                    React / TypeScript
+                                </span>
                                 <span class="text-sm font-mono text-slate-500">90%</span>
                             </div>
                             <div class="h-1.5 w-full bg-white/10 overflow-hidden">
@@ -476,7 +494,10 @@
 
                         <div class="skill-item">
                             <div class="flex justify-between mb-3">
-                                <span class="text-sm font-semibold text-slate-300 tracking-wide">Tailwind CSS / UI</span>
+                                <span class="text-sm font-semibold text-slate-300 tracking-wide inline-flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                    Tailwind CSS / UI
+                                </span>
                                 <span class="text-sm font-mono text-slate-500">85%</span>
                             </div>
                             <div class="h-1.5 w-full bg-white/10 overflow-hidden">
@@ -487,11 +508,17 @@
 
                     <!-- Backend -->
                     <div class="space-y-8 reveal" style="transition-delay: 0.2s;">
-                        <h3 class="text-xl font-bold mb-6 text-white uppercase tracking-widest border-b border-white/10 pb-4">后端与系统</h3>
+                        <h3 class="text-xl font-bold mb-6 text-white uppercase tracking-widest border-b border-white/10 pb-4 flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
+                            后端与系统
+                        </h3>
                         
                         <div class="skill-item">
                             <div class="flex justify-between mb-3">
-                                <span class="text-sm font-semibold text-slate-300 tracking-wide">Rust / Tauri</span>
+                                <span class="text-sm font-semibold text-slate-300 tracking-wide inline-flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+                                    Rust / Tauri
+                                </span>
                                 <span class="text-sm font-mono text-slate-500">80%</span>
                             </div>
                             <div class="h-1.5 w-full bg-white/10 overflow-hidden">
@@ -501,7 +528,10 @@
 
                         <div class="skill-item">
                             <div class="flex justify-between mb-3">
-                                <span class="text-sm font-semibold text-slate-300 tracking-wide">Python / AI Integration</span>
+                                <span class="text-sm font-semibold text-slate-300 tracking-wide inline-flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                                    Python / AI Integration
+                                </span>
                                 <span class="text-sm font-mono text-slate-500">85%</span>
                             </div>
                             <div class="h-1.5 w-full bg-white/10 overflow-hidden">
@@ -527,25 +557,31 @@
                         渴望突破，探索未知。无论是创作者工具、全栈 Web 应用还是创新项目，我都在此恭候。
                     </p>
                     <a href="mailto:horizen5@example.com" class="inline-flex items-center px-10 py-5 bg-white text-dark font-bold text-lg hover:scale-105 transition-all duration-300 shadow-[0_0_40px_rgba(255,255,255,0.15)] uppercase tracking-widest">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
                         建立联系
                     </a>
                 </div>
 
                 <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-24 reveal" style="transition-delay: 0.2s;">
-                    <div class="text-2xl font-black tracking-tighter text-white">
-                        H5.
+                    <div class="text-xl font-black tracking-tighter text-white flex items-center gap-2.5">
+                        <svg class="w-7 h-7 flex-shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect class="brand-mark-bg" width="64" height="64" rx="16" fill="#0B1120"/>
+                            <path d="M12 17H18.5V29H26.5V17H33V47H26.5V35H18.5V47H12V17Z" fill="#F8FAFC"/>
+                            <path d="M37 17H52V23H43V28.5H48C50.7614 28.5 53 30.7386 53 33.5V38.5H46.5V34.5H37V17Z" fill="#F8FAFC"/>
+                            <rect x="37" y="41.5" width="16" height="5.5" rx="2" fill="#00F0FF"/>
+                        </svg>
+                        <span>Horizen<span class="text-slate-500">5</span></span>
                     </div>
                     
                     <div class="flex space-x-3">
                         <a href="https://github.com/Horizen5" target="_blank" class="text-slate-500 hover:text-white transition-colors w-11 h-11 flex items-center justify-center rounded-lg hover:bg-white/10" aria-label="GitHub">
-                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
                         </a>
                         <a href="mailto:horizen5@example.com" class="text-slate-500 hover:text-white transition-colors w-11 h-11 flex items-center justify-center rounded-lg hover:bg-white/10" aria-label="Email">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
                         </a>
-                        <a href="#" class="text-slate-500 hover:text-white transition-colors w-11 h-11 flex items-center justify-center rounded-lg hover:bg-white/10" aria-label="Twitter">
-                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path></svg>
+                        <a href="#" class="text-slate-500 hover:text-white transition-colors w-11 h-11 flex items-center justify-center rounded-lg hover:bg-white/10" aria-label="X">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                         </a>
                     </div>
                     
@@ -564,7 +600,9 @@
             <!-- Header -->
             <div class="bg-white/5 p-5 border-b border-white/10 flex justify-between items-center backdrop-blur-xl">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded bg-white flex items-center justify-center text-xs font-black text-dark">AI</div>
+                    <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-dark">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    </div>
                     <div>
                         <h3 class="font-bold text-sm text-white tracking-wide">H5. 智能终端</h3>
                         <p class="text-[11px] text-primary flex items-center gap-1.5 font-mono mt-1 tracking-widest uppercase"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_5px_#00f0ff]"></span> 系统已上线</p>
