@@ -142,6 +142,7 @@
         .tool-icon.resume { background: rgba(91, 143, 163, 0.15); border-color: rgba(91, 143, 163, 0.3); color: #93c5fd; }
         .tool-icon.tphx { background: rgba(236, 72, 153, 0.14); border-color: rgba(236, 72, 153, 0.28); color: #f9a8d4; }
         .tool-icon.txtmoji { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.28); color: #6ee7b7; }
+        .tool-icon.finance { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.28); color: #fcd34d; }
 
         .tool-info { flex: 1; min-width: 0; }
         .tool-name {
@@ -215,9 +216,9 @@
 <body>
 
     <div class="top-bar">
-        <a href="index.html" class="back-btn" title="返回主页">&#8592;</a>
-        <h1>我的工具</h1>
-        <span class="count" id="toolCount">5 个工具</span>
+        <a href="index.html" class="back-btn" title="返回 Horizen5 主页">&#8592;</a>
+        <h1>全部在线工具</h1>
+        <span class="count" id="toolCount">6 个工具</span>
     </div>
 
     <div class="main-content">
@@ -311,6 +312,24 @@
                     <span class="tool-tag highlight">加密</span>
                     <span class="tool-tag">Emoji</span>
                     <span class="tool-tag">隐私</span>
+                </div>
+                <span class="tool-arrow">&#8594;</span>
+            </a>
+            <!-- 资产复利模拟器 -->
+            <a href="finance.html" class="tool-card">
+                <div class="tool-card-header">
+                    <div class="tool-icon finance">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    </div>
+                    <div class="tool-info">
+                        <div class="tool-name">资产复利模拟器</div>
+                        <div class="tool-desc">纳指、标普 500 与组合定投长期复利曲线交互推演，纯浏览器本地实时计算。</div>
+                    </div>
+                </div>
+                <div class="tool-tags">
+                    <span class="tool-tag highlight">金融</span>
+                    <span class="tool-tag">图表</span>
+                    <span class="tool-tag">本地模拟</span>
                 </div>
                 <span class="tool-arrow">&#8594;</span>
             </a>
