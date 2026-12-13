@@ -64,12 +64,16 @@
         a, button, [role="button"], .btn { cursor: pointer; }
 
         .snap-section {
-            min-height: 100vh; 
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
-            padding-top: 80px; 
+            padding-top: 64px; 
+            padding-bottom: 64px;
+        }
+        #home.snap-section {
+            min-height: 100vh;
+            padding-top: 80px;
             padding-bottom: 40px;
         }
 
@@ -285,17 +289,17 @@
                 </div>
                 
                 <!-- Massive Cinematic Title -->
-                <h1 class="text-6xl md:text-8xl lg:text-9xl font-black mb-6 tracking-tighter reveal" style="transition-delay: 0.2s;">
+                <h1 class="text-6xl md:text-8xl lg:text-9xl font-black mb-4 tracking-tighter reveal" style="transition-delay: 0.2s;">
                     <span class="bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-slate-500">
                         Horizen5
                     </span>
                 </h1>
                 
-                <h2 class="text-xl md:text-3xl font-medium mb-10 text-slate-400 tracking-wide reveal" style="transition-delay: 0.3s;">
+                <h2 class="text-xl md:text-3xl font-medium mb-6 text-slate-400 tracking-wide reveal" style="transition-delay: 0.3s;">
                     全栈开发者 <span class="text-slate-600 mx-3 font-light">|</span> 创作者工具开发者
                 </h2>
                 
-                <p class="text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed text-lg reveal" style="transition-delay: 0.4s;">
+                <p class="text-slate-400 max-w-2xl mx-auto mb-9 leading-normal text-lg reveal" style="transition-delay: 0.4s;">
                     热爱技术，专注于构建极具质感的工具与应用程序。<br class="hidden md:block">
                     目前正在开发 <a href="https://github.com/Horizen5/mi-notes-exporter" target="_blank" class="text-white border-b border-primary/50 pb-0.5 hover:text-primary transition-colors">Mi Notes Exporter (小米便签导出工具)</a>，解决用户的痛点。
                 </p>
@@ -327,25 +331,25 @@
     <!-- Snap Section 2: Projects -->
     <section id="projects" class="snap-section">
         <div class="snap-section-content px-6">
-            <div class="max-w-6xl mx-auto py-12">
-                <div class="mb-16 reveal scale">
-                    <h2 class="text-4xl md:text-6xl font-black mb-4 text-white tracking-tighter">精选<br><span class="text-slate-500">项目.</span></h2>
+            <div class="max-w-6xl mx-auto py-4">
+                <div class="mb-10 reveal scale">
+                    <h2 class="text-4xl md:text-6xl font-black mb-3 text-white tracking-tighter leading-tight">精选<br><span class="text-slate-500">项目.</span></h2>
                     <div class="w-24 h-1 bg-white rounded-full opacity-20"></div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <!-- Project 1 -->
-                    <article class="premium-card rounded-2xl p-8 flex flex-col h-full reveal" style="transition-delay: 0.1s;">
-                        <div class="w-12 h-12 mb-6 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary proj-ico-box">
+                    <article class="premium-card rounded-2xl p-6 md:p-7 flex flex-col h-full reveal" style="transition-delay: 0.1s;">
+                        <div class="w-11 h-11 mb-4 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary proj-ico-box">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15l3-3 3 3"/></svg>
                         </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white tracking-tight">Mi Notes Exporter</h3>
-                        <p class="text-slate-400 mb-8 flex-grow leading-relaxed">
+                        <h3 class="text-2xl font-bold mb-2 text-white tracking-tight">Mi Notes Exporter</h3>
+                        <p class="text-slate-400 mb-5 flex-grow leading-normal">
                             小米便签高效导出工具。帮助用户快速、安全地将手机便签数据完整提取并转换为标准格式，解决数据迁移痛点。
                         </p>
-                        <div class="flex flex-wrap gap-2 mb-8">
-                            <span class="text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300">Python</span>
-                            <span class="text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300">Data</span>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="text-xs font-mono px-3 py-1 rounded bg-white/5 border border-white/10 text-slate-300">Python</span>
+                            <span class="text-xs font-mono px-3 py-1 rounded bg-white/5 border border-white/10 text-slate-300">Data</span>
                         </div>
                         <a href="https://github.com/Horizen5/mi-notes-exporter" target="_blank" class="text-white text-sm font-semibold inline-flex items-center hover:text-primary transition-colors group uppercase tracking-wider">
                             查看源码 
@@ -354,17 +358,17 @@
                     </article>
 
                     <!-- Project 2 -->
-                    <article class="premium-card rounded-2xl p-8 flex flex-col h-full reveal" style="transition-delay: 0.2s;">
-                        <div class="w-12 h-12 mb-6 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary proj-ico-box">
+                    <article class="premium-card rounded-2xl p-6 md:p-7 flex flex-col h-full reveal" style="transition-delay: 0.2s;">
+                        <div class="w-11 h-11 mb-4 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary proj-ico-box">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>
                         </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white tracking-tight">高级个人主页</h3>
-                        <p class="text-slate-400 mb-8 flex-grow leading-relaxed">
+                        <h3 class="text-2xl font-bold mb-2 text-white tracking-tight">高级个人主页</h3>
+                        <p class="text-slate-400 mb-5 flex-grow leading-normal">
                             打破常规的沉浸式 Web 体验。融合环境光影、全屏吸附与毛玻璃质感，呈现极致的数字名片。
                         </p>
-                        <div class="flex flex-wrap gap-2 mb-8">
-                            <span class="text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300">Tailwind</span>
-                            <span class="text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300">CSS Snap</span>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="text-xs font-mono px-3 py-1 rounded bg-white/5 border border-white/10 text-slate-300">Tailwind</span>
+                            <span class="text-xs font-mono px-3 py-1 rounded bg-white/5 border border-white/10 text-slate-300">CSS Snap</span>
                         </div>
                         <a href="https://github.com/Horizen5/Horizen5.github.io" target="_blank" class="text-white text-sm font-semibold inline-flex items-center hover:text-primary transition-colors group uppercase tracking-wider">
                             查看源码 
@@ -373,17 +377,17 @@
                     </article>
 
                     <!-- Project 3 -->
-                    <article class="premium-card rounded-2xl p-8 flex flex-col h-full reveal" style="transition-delay: 0.3s;">
-                        <div class="w-12 h-12 mb-6 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary proj-ico-box">
+                    <article class="premium-card rounded-2xl p-6 md:p-7 flex flex-col h-full reveal" style="transition-delay: 0.3s;">
+                        <div class="w-11 h-11 mb-4 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary proj-ico-box">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M9 11l2 2 4-4"/></svg>
                         </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white tracking-tight">AI 智能工具矩阵</h3>
-                        <p class="text-slate-400 mb-8 flex-grow leading-relaxed">
+                        <h3 class="text-2xl font-bold mb-2 text-white tracking-tight">AI 智能工具矩阵</h3>
+                        <p class="text-slate-400 mb-5 flex-grow leading-normal">
                             深度探索 LLM 与多模态 AI 技术的落地边界。集成本地 Whisper 语音识别与自然语言生成引擎。
                         </p>
-                        <div class="flex flex-wrap gap-2 mb-8">
-                            <span class="text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300">Python</span>
-                            <span class="text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300">PyTorch</span>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="text-xs font-mono px-3 py-1 rounded bg-white/5 border border-white/10 text-slate-300">Python</span>
+                            <span class="text-xs font-mono px-3 py-1 rounded bg-white/5 border border-white/10 text-slate-300">PyTorch</span>
                         </div>
                         <span class="text-primary text-sm font-semibold inline-flex items-center uppercase tracking-wider">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
@@ -398,29 +402,29 @@
     <!-- Snap Section 3: My Tools -->
     <section id="tools" class="snap-section relative">
         <div class="snap-section-content px-6">
-            <div class="max-w-6xl mx-auto py-12">
-                <div class="mb-16 reveal scale">
-                    <h2 class="text-4xl md:text-6xl font-black mb-4 text-white tracking-tighter">我的<br><span class="text-slate-500">工具.</span></h2>
-                    <p class="text-slate-400 text-lg max-w-xl leading-relaxed">我构建的实用小工具，开箱即用。</p>
-                    <div class="w-24 h-1 bg-white rounded-full opacity-20 mt-4"></div>
+            <div class="max-w-6xl mx-auto py-4">
+                <div class="mb-10 reveal scale">
+                    <h2 class="text-4xl md:text-6xl font-black mb-3 text-white tracking-tighter leading-tight">我的<br><span class="text-slate-500">工具.</span></h2>
+                    <p class="text-slate-400 text-lg max-w-xl leading-normal">我构建的实用小工具，开箱即用。</p>
+                    <div class="w-24 h-1 bg-white rounded-full opacity-20 mt-3"></div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Tool 1: Sleep Calculator -->
-                    <a href="tools/sleep-calculator.html" class="premium-card rounded-2xl p-8 flex flex-col h-full reveal group" style="transition-delay: 0.1s;">
-                        <div class="w-12 h-12 mb-6 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-300 tool-ico-indigo">
+                    <a href="tools/sleep-calculator.html" class="premium-card rounded-2xl p-6 md:p-7 flex flex-col h-full reveal group" style="transition-delay: 0.1s;">
+                        <div class="w-11 h-11 mb-4 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-300 tool-ico-indigo">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                             </svg>
                         </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white tracking-tight group-hover:text-primary transition-colors">睡眠时间计算器</h3>
-                        <p class="text-slate-400 mb-8 flex-grow leading-relaxed">
+                        <h3 class="text-2xl font-bold mb-2 text-white tracking-tight group-hover:text-primary transition-colors">睡眠时间计算器</h3>
+                        <p class="text-slate-400 mb-5 flex-grow leading-normal">
                             根据科学睡眠周期，计算最佳入睡与起床时间，帮助你获得更高质量的睡眠。
                         </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300">HTML</span>
-                            <span class="text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300">CSS</span>
-                            <span class="text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300">JS</span>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="text-xs font-mono px-3 py-1 rounded bg-white/5 border border-white/10 text-slate-300">HTML</span>
+                            <span class="text-xs font-mono px-3 py-1 rounded bg-white/5 border border-white/10 text-slate-300">CSS</span>
+                            <span class="text-xs font-mono px-3 py-1 rounded bg-white/5 border border-white/10 text-slate-300">JS</span>
                         </div>
                         <span class="text-white text-sm font-semibold inline-flex items-center group-hover:text-primary transition-colors uppercase tracking-wider">
                             立即使用
@@ -429,20 +433,20 @@
                     </a>
 
                     <!-- Tool 2: 2FA Authenticator -->
-                    <a href="tools/totp-authenticator.html" class="premium-card rounded-2xl p-8 flex flex-col h-full reveal group" style="transition-delay: 0.2s;">
-                        <div class="w-12 h-12 mb-6 rounded-xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-cyan-300 tool-ico-cyan">
+                    <a href="tools/totp-authenticator.html" class="premium-card rounded-2xl p-6 md:p-7 flex flex-col h-full reveal group" style="transition-delay: 0.2s;">
+                        <div class="w-11 h-11 mb-4 rounded-xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-cyan-300 tool-ico-cyan">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                                 <path d="M9 12l2 2 4-4"/>
                             </svg>
                         </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white tracking-tight group-hover:text-primary transition-colors">2FA 验证器</h3>
-                        <p class="text-slate-400 mb-8 flex-grow leading-relaxed">
+                        <h3 class="text-2xl font-bold mb-2 text-white tracking-tight group-hover:text-primary transition-colors">2FA 验证器</h3>
+                        <p class="text-slate-400 mb-5 flex-grow leading-normal">
                             基于 TOTP 标准的双因素验证码生成器，输入密钥即时生成，不留存任何数据。
                         </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300">Web Crypto</span>
-                            <span class="text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300">安全</span>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="text-xs font-mono px-3 py-1 rounded bg-white/5 border border-white/10 text-slate-300">Web Crypto</span>
+                            <span class="text-xs font-mono px-3 py-1 rounded bg-white/5 border border-white/10 text-slate-300">安全</span>
                         </div>
                         <span class="text-white text-sm font-semibold inline-flex items-center group-hover:text-primary transition-colors uppercase tracking-wider">
                             立即使用
@@ -452,8 +456,8 @@
                 </div>
 
                 <!-- 查看全部工具 -->
-                <div class="mt-12 text-center reveal" style="transition-delay: 0.3s;">
-                    <a href="tools.html" class="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/10 text-slate-400 hover:text-white hover:border-white/25 hover:bg-white/5 transition-all duration-300 text-sm font-semibold uppercase tracking-wider">
+                <div class="mt-9 text-center reveal" style="transition-delay: 0.3s;">
+                    <a href="tools.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/10 text-slate-400 hover:text-white hover:border-white/25 hover:bg-white/5 transition-all duration-300 text-sm font-semibold uppercase tracking-wider">
                         查看全部工具
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                     </a>
@@ -465,22 +469,22 @@
     <!-- Snap Section 4: Skills -->
     <section id="skills" class="snap-section relative bg-[#020203]">
         <div class="snap-section-content px-6">
-            <div class="max-w-5xl mx-auto py-12">
-                <div class="mb-16 reveal scale">
-                    <h2 class="text-4xl md:text-6xl font-black mb-4 text-white tracking-tighter">技术<br><span class="text-slate-500">架构.</span></h2>
+            <div class="max-w-5xl mx-auto py-4">
+                <div class="mb-10 reveal scale">
+                    <h2 class="text-4xl md:text-6xl font-black mb-3 text-white tracking-tighter leading-tight">技术<br><span class="text-slate-500">架构.</span></h2>
                     <div class="w-24 h-1 bg-white rounded-full opacity-20"></div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-8">
                     <!-- Frontend -->
-                    <div class="space-y-8 reveal" style="transition-delay: 0.1s;">
-                        <h3 class="text-xl font-bold mb-6 text-white uppercase tracking-widest border-b border-white/10 pb-4 flex items-center gap-2.5">
+                    <div class="space-y-6 reveal" style="transition-delay: 0.1s;">
+                        <h3 class="text-xl font-bold mb-4 text-white uppercase tracking-widest border-b border-white/10 pb-3 flex items-center gap-2.5">
                             <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                             前端开发
                         </h3>
                         
                         <div class="skill-item">
-                            <div class="flex justify-between mb-3">
+                            <div class="flex justify-between mb-2">
                                 <span class="text-sm font-semibold text-slate-300 tracking-wide inline-flex items-center gap-2">
                                     <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10l3 2-3 2"/><path d="M13 14h3"/></svg>
                                     React / TypeScript
@@ -493,7 +497,7 @@
                         </div>
 
                         <div class="skill-item">
-                            <div class="flex justify-between mb-3">
+                            <div class="flex justify-between mb-2">
                                 <span class="text-sm font-semibold text-slate-300 tracking-wide inline-flex items-center gap-2">
                                     <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                                     Tailwind CSS / UI
@@ -507,14 +511,14 @@
                     </div>
 
                     <!-- Backend -->
-                    <div class="space-y-8 reveal" style="transition-delay: 0.2s;">
-                        <h3 class="text-xl font-bold mb-6 text-white uppercase tracking-widest border-b border-white/10 pb-4 flex items-center gap-2.5">
+                    <div class="space-y-6 reveal" style="transition-delay: 0.2s;">
+                        <h3 class="text-xl font-bold mb-4 text-white uppercase tracking-widest border-b border-white/10 pb-3 flex items-center gap-2.5">
                             <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
                             后端与系统
                         </h3>
                         
                         <div class="skill-item">
-                            <div class="flex justify-between mb-3">
+                            <div class="flex justify-between mb-2">
                                 <span class="text-sm font-semibold text-slate-300 tracking-wide inline-flex items-center gap-2">
                                     <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
                                     Rust / Tauri
@@ -527,7 +531,7 @@
                         </div>
 
                         <div class="skill-item">
-                            <div class="flex justify-between mb-3">
+                            <div class="flex justify-between mb-2">
                                 <span class="text-sm font-semibold text-slate-300 tracking-wide inline-flex items-center gap-2">
                                     <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                                     Python / AI Integration
@@ -550,19 +554,19 @@
             <!-- Subtle glow in footer -->
             <div class="absolute bottom-[-20%] right-[-10%] w-96 h-96 bg-primary/10 rounded-full mix-blend-screen filter blur-[100px] pointer-events-none"></div>
 
-            <div class="max-w-4xl mx-auto w-full text-center z-10">
+            <div class="max-w-4xl mx-auto w-full text-center z-10 py-4">
                 <div class="reveal scale">
-                    <h2 class="text-5xl md:text-7xl font-black mb-6 text-white tracking-tighter">联系我.</h2>
-                    <p class="text-slate-400 mb-12 max-w-lg mx-auto text-lg leading-relaxed">
+                    <h2 class="text-4xl md:text-6xl font-black mb-4 text-white tracking-tighter">联系我.</h2>
+                    <p class="text-slate-400 mb-7 max-w-lg mx-auto text-base md:text-lg leading-normal">
                         渴望突破，探索未知。无论是创作者工具、全栈 Web 应用还是创新项目，我都在此恭候。
                     </p>
-                    <a href="mailto:horizen5@example.com" class="inline-flex items-center px-10 py-5 bg-white text-dark font-bold text-lg hover:scale-105 transition-all duration-300 shadow-[0_0_40px_rgba(255,255,255,0.15)] uppercase tracking-widest">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                    <a href="mailto:horizen5@example.com" class="inline-flex items-center px-8 py-3.5 rounded-xl bg-white text-dark font-bold text-base hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] tracking-wider">
+                        <svg class="w-5 h-5 mr-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
                         建立联系
                     </a>
                 </div>
 
-                <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-24 reveal" style="transition-delay: 0.2s;">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-14 reveal" style="transition-delay: 0.2s;">
                     <div class="text-xl font-black tracking-tighter text-white flex items-center gap-2.5">
                         <svg class="w-7 h-7 flex-shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <rect class="brand-mark-bg" width="64" height="64" rx="16" fill="#0B1120"/>
