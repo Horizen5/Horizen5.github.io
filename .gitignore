@@ -1,0 +1,7 @@
+# 本地私密数据与临时产物（严禁上传公开仓库）
+.local_seed.json
+.local_vault.enc.json
+*.enc.json
+*.local.json
+__pycache__/
+*.pyc
