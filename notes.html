@@ -372,6 +372,28 @@
       cursor: pointer;
     }
 
+    .lang-toggle {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--btn-outline-bg);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .3s var(--ease), border-color .3s ease, color .2s ease;
+    }
+    .lang-toggle:hover { transform: translateY(-2px); border-color: rgba(183,156,255,.48); }
+    .lang-toggle .lang-sep { opacity: .4; font-weight: 400; }
+    .lang-toggle[data-lang="zh"] [data-lang-opt="zh"],
+    .lang-toggle[data-lang="en"] [data-lang-opt="en"] { color: var(--text); font-weight: 700; }
+
     .mobile-menu {
       display: none;
       padding: 0 0 18px;
@@ -1382,6 +1404,7 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" type="button" data-lang="zh" aria-label="切换语言 / Switch Language"><span data-lang-opt="zh">中</span><span class="lang-sep">/</span><span data-lang-opt="en">EN</span></button>
         <a class="outline-btn" href="https://github.com/Horizen5" target="_blank" rel="noreferrer">GitHub ↗</a>
         <button class="header-theme-toggle" id="themeToggleHeader" aria-label="切换浅色 / 深色"><span id="themeIconHeader"></span></button>
         <button class="mobile-toggle" id="mobileToggle" aria-label="打开菜单" aria-expanded="false">☰</button>
@@ -1823,6 +1846,7 @@
       toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     })();
   </script>
+  <script src="./assets/js/i18n.js" defer></script>
   <script src="./assets/js/vault-gate.js" defer></script>
 </body>
 </html>

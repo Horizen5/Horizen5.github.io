@@ -183,7 +183,7 @@
   }
 
   function isLightMode() {
-    return document.documentElement.dataset.theme === 'light';
+    return document.documentElement.classList.contains('light') || document.documentElement.dataset.theme === 'light';
   }
 
   function buildStyles() {

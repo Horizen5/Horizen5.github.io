@@ -373,6 +373,28 @@
       cursor: pointer;
     }
 
+    .lang-toggle {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--btn-outline-bg);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .3s var(--ease), border-color .3s ease, color .2s ease;
+    }
+    .lang-toggle:hover { transform: translateY(-2px); border-color: rgba(183,156,255,.48); }
+    .lang-toggle .lang-sep { opacity: .4; font-weight: 400; }
+    .lang-toggle[data-lang="zh"] [data-lang-opt="zh"],
+    .lang-toggle[data-lang="en"] [data-lang-opt="en"] { color: var(--text); font-weight: 700; }
+
     .mobile-menu {
       display: none;
       padding: 0 0 18px;
@@ -1339,6 +1361,7 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" type="button" data-lang="zh" aria-label="切换语言 / Switch Language"><span data-lang-opt="zh">中</span><span class="lang-sep">/</span><span data-lang-opt="en">EN</span></button>
         <a class="outline-btn" href="https://github.com/Horizen5" target="_blank" rel="noreferrer">GitHub ↗</a>
         <button class="header-theme-toggle" id="themeToggleHeader" aria-label="切换浅色 / 深色"><span id="themeIconHeader"></span></button>
         <button class="mobile-toggle" id="mobileToggle" aria-label="打开菜单" aria-expanded="false">☰</button>
@@ -1691,17 +1714,21 @@
       const viaLimit = document.getElementById('viaLimit');
       const viaDerate = document.getElementById('viaDerate');
       const viaOut = document.getElementById('viaOut');
+      function isEnLang() {
+        return (window.Horizen5I18n && window.Horizen5I18n.getLang() === 'en') || document.documentElement.dataset.lang === 'en';
+      }
       function calcVias() {
+        const en = isEnLang();
         const i = parseFloat(viaCurrent.value) || 0;
         const lim = parseFloat(viaLimit.value) || 0;
         const k = parseFloat(viaDerate.value) || 0;
         if (lim <= 0 || k <= 0 || i < 0) {
-          viaOut.innerHTML = '<b>N = —</b><small>请输入有效参数</small>';
+          viaOut.innerHTML = '<b>N = —</b><small>' + (en ? 'Enter valid parameters' : '请输入有效参数') + '</small>';
           return;
         }
         const n = Math.ceil(i * k / lim);
         const per = n > 0 ? (i / n) : 0;
-        viaOut.innerHTML = '<b>N = ' + n + '</b><small>VIAS · DERATING ×' + k + ' · 单孔 ≈' + per.toFixed(2) + ' mA</small>';
+        viaOut.innerHTML = '<b>N = ' + n + '</b><small>VIAS · DERATING ×' + k + ' · ' + (en ? 'PER VIA ≈' : '单孔 ≈') + per.toFixed(2) + ' mA</small>';
       }
       viaCurrent.addEventListener('input', calcVias);
       viaLimit.addEventListener('input', calcVias);
@@ -1720,9 +1747,10 @@
       resCountSelect.addEventListener('change', updateResCount);
 
       function calculateMatching() {
+        const en = isEnLang();
         const count = parseInt(resCountSelect.value);
         const w = parseFloat(document.getElementById('globalW').value);
-        if (isNaN(w) || w <= 0) { alert('请输入合法的共用线宽 W！'); return; }
+        if (isNaN(w) || w <= 0) { alert(en ? 'Please enter a valid shared width W!' : '请输入合法的共用线宽 W！'); return; }
 
         const rList = document.querySelectorAll('.val-r');
         const lList = document.querySelectorAll('.val-l');
@@ -1733,7 +1761,7 @@
           const r = parseFloat(rList[i].value);
           const l = parseFloat(lList[i].value);
           const seg = parseFloat(segList[i].value);
-          if (isNaN(r) || isNaN(l) || isNaN(seg) || seg <= 0) { alert('请完整正确填写 R' + (i + 1) + ' 的所有参数！'); return; }
+          if (isNaN(r) || isNaN(l) || isNaN(seg) || seg <= 0) { alert(en ? ('Complete all parameters for R' + (i + 1) + '!') : ('请完整正确填写 R' + (i + 1) + ' 的所有参数！')); return; }
           resistors.push({ id: 'R' + (i + 1), r: r, l: l, seg: seg, singleR: r / seg });
         }
 
@@ -1771,14 +1799,14 @@
         const targetL = (bestUnitR - b) / m;
 
         document.getElementById('resultBox').classList.add('show');
-        document.getElementById('processInfo').innerHTML = '等效方阻 <b>R□ ≈ ' + rSheet.toFixed(1) + ' Ω/□</b> | 端头截距 <b>b ≈ ' + b.toFixed(4) + ' kΩ</b>';
-        document.getElementById('unitSpecInfo').innerHTML = '统一尺寸: <b>segW = ' + w + ' μm</b>, <span class="highlight">segL = ' + targetL.toFixed(2) + ' μm</span><br>单根 Unit 阻值: <b>' + bestUnitR.toFixed(3) + ' kΩ</b>';
+        document.getElementById('processInfo').innerHTML = (en ? 'Sheet R <b>R□ ≈ ' : '等效方阻 <b>R□ ≈ ') + rSheet.toFixed(1) + ' Ω/□</b> | ' + (en ? 'End Cap <b>b ≈ ' : '端头截距 <b>b ≈ ') + b.toFixed(4) + ' kΩ</b>';
+        document.getElementById('unitSpecInfo').innerHTML = (en ? 'Unit Size: ' : '统一尺寸: ') + '<b>segW = ' + w + ' μm</b>, <span class="highlight">segL = ' + targetL.toFixed(2) + ' μm</span><br>' + (en ? 'Unit R: ' : '单根 Unit 阻值: ') + '<b>' + bestUnitR.toFixed(3) + ' kΩ</b>';
 
-        let detail = '<div style="margin-top:6px;"><b>各电阻串联方案:</b></div>';
+        let detail = '<div style="margin-top:6px;"><b>' + (en ? 'Series Segments per Resistor:' : '各电阻串联方案:') + '</b></div>';
         for (let i = 0; i < count; i++) {
           const actualR = bestSegments[i] * bestUnitR;
           const diff = ((actualR - resistors[i].r) / resistors[i].r * 100).toFixed(2);
-          detail += '<div style="font-size:12px; margin: 3px 0;">• <b>' + resistors[i].id + '</b>: 串联 <span class="highlight">' + bestSegments[i] + '</span> 根 (实际: ' + actualR.toFixed(3) + ' kΩ, 误差: ' + (diff >= 0 ? '+' : '') + diff + '%)</div>';
+          detail += '<div style="font-size:12px; margin: 3px 0;">• <b>' + resistors[i].id + '</b>: ' + (en ? 'series ' : '串联 ') + '<span class="highlight">' + bestSegments[i] + '</span>' + (en ? ' units (actual: ' : ' 根 (实际: ') + actualR.toFixed(3) + ' kΩ, ' + (en ? 'err: ' : '误差: ') + (diff >= 0 ? '+' : '') + diff + '%)</div>';
         }
         document.getElementById('detailList').innerHTML = detail;
 
@@ -1796,6 +1824,10 @@
         document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
       document.getElementById('resCalcBtn').addEventListener('click', calculateMatching);
+      window.addEventListener('horizen5:langchange', () => {
+        calcVias();
+        if (document.getElementById('resultBox').classList.contains('show')) calculateMatching();
+      });
       // ----- Theme toggle (light / dark) -----
       const SUN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/><line x1="4.2" y1="19.8" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.8" y2="4.2"/></svg>';
       const MOON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -1828,6 +1860,7 @@
       toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     })();
   </script>
+  <script src="./assets/js/i18n.js" defer></script>
   <script src="./assets/js/vault-gate.js" defer></script>
 </body>
 </html>
