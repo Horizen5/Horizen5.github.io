@@ -20,7 +20,8 @@
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
   <style>
     :root {
       --bg: #070708;
@@ -231,8 +232,9 @@
       z-index: 100;
       background: var(--header-grad);
       border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(14px) saturate(120%);
+      backdrop-filter: blur(8px);
       transform: translateZ(0);
+      contain: layout style;
       contain: layout style;
     }
 
@@ -424,7 +426,7 @@
       border: 1px solid var(--line);
       border-radius: 22px;
       background: var(--float-bg);
-      backdrop-filter: blur(12px) saturate(120%);
+      backdrop-filter: blur(8px);
       box-shadow: 0 20px 50px rgba(0,0,0,.15);
       transform: translate3d(0, -50%, 0);
       contain: layout style;
@@ -494,7 +496,7 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       background: var(--float-bg);
-      backdrop-filter: blur(12px) saturate(120%);
+      backdrop-filter: blur(8px);
       box-shadow: 0 16px 40px rgba(0,0,0,.15);
       color: var(--text);
       cursor: pointer;
@@ -616,10 +618,10 @@
     .mega-panel.leave-left { animation: leaveLeft .32s var(--ease) both; }
     .mega-panel.leave-right { animation: leaveRight .32s var(--ease) both; }
 
-    @keyframes enterRight { from { opacity: 0; transform: translateX(28px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-    @keyframes enterLeft { from { opacity: 0; transform: translateX(-28px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-    @keyframes leaveLeft { to { opacity: 0; transform: translateX(-24px); filter: blur(3px); } }
-    @keyframes leaveRight { to { opacity: 0; transform: translateX(24px); filter: blur(3px); } }
+    @keyframes enterRight { from { opacity: 0; transform: translate3d(24px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes enterLeft { from { opacity: 0; transform: translate3d(-24px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes leaveLeft { to { opacity: 0; transform: translate3d(-20px, 0, 0); } }
+    @keyframes leaveRight { to { opacity: 0; transform: translate3d(20px, 0, 0); } }
 
     .snap-section {
       min-height: 100svh;
@@ -757,6 +759,7 @@
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 20px;
       margin-top: 36px;
       color: var(--faint);
@@ -764,6 +767,19 @@
     }
     .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
     .hero-meta i { width: 6px; height: 6px; border-radius: 99px; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .hero-meta-wiki {
+      color: var(--faint);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .hero-meta-wiki:hover {
+      color: var(--text);
+    }
+    .nav-trigger-wiki {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
 
 /* ==================== 版图视觉增强 & 动效 ==================== */
     .chip-visual {
@@ -1526,6 +1542,7 @@
         <a class="nav-trigger is-page-active" href="#home" data-nav-key="home">首页</a>
         <a class="nav-trigger" href="#software" data-nav-key="software" data-menu="software" aria-expanded="false">软件与工具</a>
         <a class="nav-trigger" href="./layout.html" data-nav-key="layout" data-menu="layout" aria-expanded="false">模拟版图</a>
+        <a class="nav-trigger nav-trigger-wiki" href="/AnalogLayout-OS/">版图文档 ↗</a>
         <a class="nav-trigger" href="#contact" data-nav-key="contact" data-menu="contact" aria-expanded="false">关于与联系</a>
       </nav>
 
@@ -1543,6 +1560,7 @@
       <a href="./layout.html">模拟版图专刊</a>
       <a href="./notes.html">版图技术笔记</a>
       <a href="./layout-tools.html">版图工具箱</a>
+      <a href="/AnalogLayout-OS/">模拟版图文档</a>
       <a href="./tools.html">在线工具中心</a>
       <a href="#contact">关于与联系</a>
     </div>
@@ -1584,6 +1602,7 @@
           </div>
           <div class="mega-group">
             <div class="mega-kicker">Notes & Tools</div>
+            <a class="mega-item" href="/AnalogLayout-OS/"><strong>模拟版图文档 ↗</strong><span>13 个专题目录 · 55 篇笔记与案例</span></a>
             <a class="mega-item" href="./notes.html"><strong>版图技术笔记 · 5 篇</strong><span>梯度公式 · 屏蔽走线 · Sign-off 清单</span></a>
             <a class="mega-item" href="./layout-tools.html"><strong>版图辅助工具箱</strong><span>电阻匹配计算 · 金属通流估算</span></a>
           </div>
@@ -1620,7 +1639,7 @@
           <div class="hero-meta">
             <span><i></i> 4 个 GitHub 项目</span>
             <span>纯本地网页小工具</span>
-            <span>Analog IC Layout Notes</span>
+            <a class="hero-meta-wiki" href="/AnalogLayout-OS/">模拟版图文档</a>
           </div>
         </div>
 
@@ -1756,7 +1775,10 @@
             <h2>模拟版图记录。</h2>
             <p>收录 Bandgap、OTA、Charge Pump 几个常见模块的布局笔记、排错复盘和计算工具。</p>
           </div>
-          <a class="outline-btn" href="./layout.html">进入版图专栏 ↗</a>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <a class="solid-btn" href="/AnalogLayout-OS/">打开版图文档 ↗</a>
+            <a class="outline-btn" href="./layout.html">进入版图专栏 ↗</a>
+          </div>
         </div>
 
         <div class="layout-grid">
@@ -1996,11 +2018,23 @@
       }));
 
       document.querySelectorAll('.interactive-card').forEach(card => {
+        let cardRect = null;
+        let moveRaf = 0;
+        let lastX = 0;
+        let lastY = 0;
+        card.addEventListener('pointerenter', () => { cardRect = card.getBoundingClientRect(); }, { passive: true });
+        card.addEventListener('pointerleave', () => { cardRect = null; }, { passive: true });
         card.addEventListener('pointermove', event => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-          card.style.setProperty('--my', `${event.clientY - rect.top}px`);
-        });
+          lastX = event.clientX;
+          lastY = event.clientY;
+          if (moveRaf) return;
+          moveRaf = requestAnimationFrame(() => {
+            moveRaf = 0;
+            if (!cardRect) cardRect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${lastX - cardRect.left}px`);
+            card.style.setProperty('--my', `${lastY - cardRect.top}px`);
+          });
+        }, { passive: true });
       });
 
       const observer = new IntersectionObserver(entries => {
@@ -2200,45 +2234,74 @@
         return window.innerWidth > 980 && window.innerHeight >= 640 && !dialog.open;
       }
 
+      let sectionMetrics = [];
+      let lastActiveKey = '';
+      let lastToTopVisible = null;
+      let syncRaf = 0;
+
+      function cacheSectionMetrics() {
+        sectionMetrics = snapSections.map(sec => ({
+          id: sec.id,
+          sec,
+          top: sec.offsetTop,
+          bottom: sec.offsetTop + sec.offsetHeight,
+          height: sec.offsetHeight
+        }));
+      }
+
       function revealSection(sec) {
-        if (!sec) return;
+        if (!sec || sec.dataset.revealed) return;
+        sec.dataset.revealed = '1';
         sec.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
       }
 
       function getCurrentSectionIndex() {
+        if (!sectionMetrics.length) cacheSectionMetrics();
         const probeY = window.scrollY + window.innerHeight * 0.42;
         let bestIdx = 0;
         let bestDist = Infinity;
-        snapSections.forEach((sec, idx) => {
-          const top = sec.offsetTop;
-          const bottom = top + sec.offsetHeight;
-          if (probeY >= top && probeY < bottom) {
+        for (let idx = 0; idx < sectionMetrics.length; idx++) {
+          const { top, bottom } = sectionMetrics[idx];
+          if (probeY >= top && probeY < bottom) return idx;
+          const dist = Math.min(Math.abs(probeY - top), Math.abs(probeY - bottom));
+          if (dist < bestDist) {
+            bestDist = dist;
             bestIdx = idx;
-            bestDist = 0;
-          } else if (bestDist > 0) {
-            const dist = Math.min(Math.abs(probeY - top), Math.abs(probeY - bottom));
-            if (dist < bestDist) {
-              bestDist = dist;
-              bestIdx = idx;
-            }
           }
-        });
+        }
         return bestIdx;
       }
 
-      function syncActiveNav() {
+      function syncActiveNavNow() {
         const idx = getCurrentSectionIndex();
-        const activeSec = snapSections[idx];
-        const activeKey = activeSec ? activeSec.id : 'home';
-        const activeId = `#${activeKey}`;
-        floatNavLinks.forEach(a => a.classList.toggle('is-current', a.getAttribute('href') === activeId));
-        allNavTriggers.forEach(a => a.classList.toggle('is-page-active', a.dataset.navKey === activeKey));
-        revealSection(activeSec);
-        const threshold = Math.max(200, homeSection ? homeSection.offsetHeight * 0.55 : 0);
-        toTop.classList.toggle('is-visible', window.scrollY > threshold);
+        const activeMeta = sectionMetrics[idx];
+        const activeSec = activeMeta ? activeMeta.sec : snapSections[0];
+        const activeKey = activeMeta ? activeMeta.id : 'home';
+        if (activeKey !== lastActiveKey) {
+          lastActiveKey = activeKey;
+          const activeId = `#${activeKey}`;
+          floatNavLinks.forEach(a => a.classList.toggle('is-current', a.getAttribute('href') === activeId));
+          allNavTriggers.forEach(a => a.classList.toggle('is-page-active', a.dataset.navKey === activeKey));
+          revealSection(activeSec);
+        }
+        const homeH = sectionMetrics[0] ? sectionMetrics[0].height : 0;
+        const threshold = Math.max(200, homeH * 0.55);
+        const visible = window.scrollY > threshold;
+        if (visible !== lastToTopVisible) {
+          lastToTopVisible = visible;
+          toTop.classList.toggle('is-visible', visible);
+        }
       }
 
-      function smoothScrollTo(targetY, duration = 740) {
+      function syncActiveNav() {
+        if (syncRaf) return;
+        syncRaf = requestAnimationFrame(() => {
+          syncRaf = 0;
+          syncActiveNavNow();
+        });
+      }
+
+      function smoothScrollTo(targetY, duration = 520) {
         if (scrollRaf) cancelAnimationFrame(scrollRaf);
         const startY = window.scrollY;
         const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -2377,17 +2440,20 @@
       });
 
       window.addEventListener('scroll', syncActiveNav, { passive: true });
-      window.addEventListener('resize', syncActiveNav);
+      window.addEventListener('resize', () => { cacheSectionMetrics(); syncActiveNav(); }, { passive: true });
+      window.addEventListener('horizen5:langchange', () => { requestAnimationFrame(() => { cacheSectionMetrics(); syncActiveNavNow(); }); });
       window.addEventListener('load', () => {
-        if (!isSnapMode()) return;
+        cacheSectionMetrics();
+        if (!isSnapMode()) { syncActiveNavNow(); return; }
         const idx = getCurrentSectionIndex();
         const targetSec = snapSections[idx];
         if (targetSec && Math.abs(window.scrollY - targetSec.offsetTop) > 12) {
           window.scrollTo({ top: targetSec.offsetTop, behavior: 'instant' });
         }
-        syncActiveNav();
+        syncActiveNavNow();
       });
-      syncActiveNav();
+      cacheSectionMetrics();
+      syncActiveNavNow();
       toTop.addEventListener('click', () => goToSection(0));
 
       // ----- 离屏与后台自动休眠：省显卡功耗 -----

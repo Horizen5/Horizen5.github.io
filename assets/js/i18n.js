@@ -8,6 +8,50 @@
     '首页': 'Home',
     '软件与工具': 'Software & Tools',
     '模拟版图': 'Analog Layout',
+    '版图文档 ↗': 'Layout Docs ↗',
+    '模拟版图文档': 'Analog Layout Docs',
+    '模拟版图文档 ↗': 'Analog Layout Docs ↗',
+    '13 个专题目录 · 55 篇笔记与案例': '13 modules · 55 notes & cases',
+    '13 大专题目录、Virtuoso/Calibre 实践、实战案例库与中英文术语表。': '13 modules, Virtuoso/Calibre guides, debug cases, and bilingual glossary.',
+    '打开版图文档 ↗': 'Open Layout Docs ↗',
+    '模拟版图文档（全部） ↗': 'All Layout Docs ↗',
+    'Layout Sign-off 自查清单': 'Layout Sign-off Checklist',
+    '差分输入对 ABBA 共质心 + 源漏交叉连接；密勒电容跨级紧凑布线，控制串联寄生电阻。': 'ABBA common-centroid diff pair with cross-coupled S/D; compact Miller Cc routing to control series resistance.',
+    '快速跳转': 'Quick jump',
+    '首屏概览': 'Hero overview',
+    '模拟版图专栏': 'Analog Layout Column',
+    '能力与联系': 'Skills & contact',
+    '切换浅色 / 深色': 'Toggle light / dark theme',
+    'Horizen5 首页': 'Horizen5 Home',
+    '主导航': 'Primary navigation',
+    '打开菜单': 'Open menu',
+    '抽象模拟版图视觉': 'Abstract analog layout visual',
+    '向下切换至软件与工具屏': 'Scroll to Software & Tools',
+    '软件与工具分类': 'Software & tools categories',
+    '版图专题与工具直达': 'Layout topics & tool shortcuts',
+    '返回顶部': 'Back to top',
+    '关闭': 'Close',
+    '专刊封面': 'Column cover',
+    '模块矩阵': 'Module matrix',
+    '验证与效应': 'Verification & effects',
+    'EDA 与探索': 'EDA & resources',
+    '返回主页': 'Back to home',
+    '专刊章节导航': 'Column chapters navigation',
+    '向下切换至模块矩阵': 'Scroll to module matrix',
+    'ABBA 共质心阵列交互示意图：A 组与 B 组器件绕中心对称分布，外围为 dummy 器件': 'Interactive ABBA common-centroid array: Group A and B mirrored around center with perimeter dummies',
+    '器件 A1，A 组': 'Device A1, Group A',
+    '器件 B1，B 组': 'Device B1, Group B',
+    '器件 B2，B 组': 'Device B2, Group B',
+    '器件 A2，A 组': 'Device A2, Group A',
+    '验证与效应切换': 'Verification & effects switch',
+    '版图作品集': 'Layout portfolio',
+    '笔记顶部': 'Top of notes',
+    'Sign-off 清单': 'Sign-off checklist',
+    '技术笔记': 'Engineering notes',
+    '工具箱': 'Toolkit',
+    '总电流，单位毫安': 'Total current in mA',
+    '单个通孔通流上限，单位毫安': 'Single via current limit in mA',
+    '降额系数': 'Derating factor',
     '关于与联系': 'About & Contact',
     '模拟版图专刊': 'Layout Column',
     '版图技术笔记': 'Layout Notes',
@@ -407,13 +451,15 @@
       textRecords.push({ node: n, zh: norm, en: TEXT_EN[norm], lead, trail });
     }
 
-    // 3. 收集常用 aria-label / title 属性
-    document.querySelectorAll('[aria-label]').forEach(el => {
-      if (el.closest('[data-vg-host]')) return;
-      const v = el.getAttribute('aria-label');
-      if (v && TEXT_EN[v]) {
-        attrRecords.push({ el, attr: 'aria-label', zh: v, en: TEXT_EN[v] });
-      }
+    // 3. 收集常用 aria-label / title / placeholder 属性
+    document.querySelectorAll('[aria-label], [placeholder], [title]').forEach(el => {
+      if (el.closest('[data-vg-host], #langToggle')) return;
+      ['aria-label', 'placeholder', 'title'].forEach(attr => {
+        const v = el.getAttribute(attr);
+        if (v && TEXT_EN[v]) {
+          attrRecords.push({ el, attr, zh: v, en: TEXT_EN[v] });
+        }
+      });
     });
   }
 
@@ -456,6 +502,17 @@
     });
 
     updateToggleButtons(target);
+    // 联动更新指向 AnalogLayout-OS 文档站的链接：英文模式下直达 /AnalogLayout-OS/en/
+    document.querySelectorAll('a[href^="/AnalogLayout-OS/"]').forEach(a => {
+      const cur = a.getAttribute('href') || '/AnalogLayout-OS/';
+      if (target === 'en') {
+        if (cur === '/AnalogLayout-OS/' || !cur.startsWith('/AnalogLayout-OS/en')) {
+          a.setAttribute('href', cur.replace(/^\/AnalogLayout-OS\//, '/AnalogLayout-OS/en/'));
+        }
+      } else {
+        a.setAttribute('href', cur.replace(/^\/AnalogLayout-OS\/en\/?/, '/AnalogLayout-OS/'));
+      }
+    });
     try { localStorage.setItem(LANG_KEY, target); } catch {}
     window.dispatchEvent(new CustomEvent('horizen5:langchange', { detail: { lang: target } }));
     window.dispatchEvent(new Event('resize'));

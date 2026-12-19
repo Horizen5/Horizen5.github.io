@@ -18,7 +18,8 @@
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
   <style>
     :root {
       --bg: #070708;
@@ -229,8 +230,9 @@
       z-index: 100;
       background: var(--header-grad);
       border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(14px) saturate(120%);
+      backdrop-filter: blur(8px);
       transform: translateZ(0);
+      contain: layout style;
       contain: layout style;
     }
 
@@ -364,6 +366,20 @@
     }
 
     .outline-btn:hover { border-color: rgba(183,156,255,.48); }
+    .wiki-accent-btn {
+      border-color: rgba(0, 240, 255, 0.36);
+      background: rgba(0, 240, 255, 0.08);
+    }
+    .wiki-accent-btn:hover {
+      border-color: rgba(0, 240, 255, 0.72);
+      background: rgba(0, 240, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(0, 240, 255, 0.16);
+    }
+    html.light .wiki-accent-btn {
+      border-color: rgba(14, 116, 144, 0.4);
+      background: rgba(6, 182, 212, 0.08);
+    }
+    .nav-trigger-wiki { display: inline-flex; align-items: center; gap: 4px; }
 
     .mobile-toggle,
     .header-theme-toggle {
@@ -422,7 +438,7 @@
       border: 1px solid var(--line);
       border-radius: 22px;
       background: var(--float-bg);
-      backdrop-filter: blur(12px) saturate(120%);
+      backdrop-filter: blur(8px);
       box-shadow: 0 20px 50px rgba(0,0,0,.15);
       transform: translate3d(0, -50%, 0);
       contain: layout style;
@@ -492,7 +508,7 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       background: var(--float-bg);
-      backdrop-filter: blur(12px) saturate(120%);
+      backdrop-filter: blur(8px);
       box-shadow: 0 16px 40px rgba(0,0,0,.15);
       color: var(--text);
       cursor: pointer;
@@ -614,10 +630,10 @@
     .mega-panel.leave-left { animation: leaveLeft .32s var(--ease) both; }
     .mega-panel.leave-right { animation: leaveRight .32s var(--ease) both; }
 
-    @keyframes enterRight { from { opacity: 0; transform: translateX(28px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-    @keyframes enterLeft { from { opacity: 0; transform: translateX(-28px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-    @keyframes leaveLeft { to { opacity: 0; transform: translateX(-24px); filter: blur(3px); } }
-    @keyframes leaveRight { to { opacity: 0; transform: translateX(24px); filter: blur(3px); } }
+    @keyframes enterRight { from { opacity: 0; transform: translate3d(24px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes enterLeft { from { opacity: 0; transform: translate3d(-24px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes leaveLeft { to { opacity: 0; transform: translate3d(-20px, 0, 0); } }
+    @keyframes leaveRight { to { opacity: 0; transform: translate3d(20px, 0, 0); } }
 
     .hero {
       min-height: 780px;
@@ -1342,7 +1358,7 @@
     .page-hero .page-meta span { padding: 6px 11px; border: 1px solid var(--line); border-radius: 99px; color: var(--faint); font: 600 9.5px/1 JetBrains Mono, monospace; letter-spacing: .07em; }
 
     /* ===== 主页版图入口行 ===== */
-    .entry-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+    .entry-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 10px; }
     .entry-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card-bg); text-decoration: none; transition: transform .3s ease, border-color .3s ease; }
     .entry-card:hover { transform: translateY(-4px) !important; border-color: var(--line-strong); }
     .entry-card .entry-kicker { color: var(--violet); font: 700 9.5px/1 JetBrains Mono, monospace; letter-spacing: .12em; }
@@ -1518,6 +1534,7 @@
         <a class="nav-trigger" href="./index.html#home">首页</a>
         <a class="nav-trigger" href="./index.html#software" data-menu="software" aria-expanded="false">软件与工具</a>
         <a class="nav-trigger is-page-active" href="./layout.html" data-menu="layout" aria-expanded="false">模拟版图</a>
+        <a class="nav-trigger nav-trigger-wiki" href="/AnalogLayout-OS/">版图文档 ↗</a>
         <a class="nav-trigger" href="./index.html#contact" data-menu="contact" aria-expanded="false">关于与联系</a>
       </nav>
 
@@ -1535,6 +1552,7 @@
       <a href="./layout.html">模拟版图专刊</a>
       <a href="./notes.html">版图技术笔记</a>
       <a href="./layout-tools.html">版图工具箱</a>
+      <a href="/AnalogLayout-OS/">模拟版图文档</a>
       <a href="./tools.html">在线工具中心</a>
       <a href="./index.html#contact">关于与联系</a>
     </div>
@@ -1576,6 +1594,7 @@
           </div>
           <div class="mega-group">
             <div class="mega-kicker">Notes & Tools</div>
+            <a class="mega-item" href="/AnalogLayout-OS/"><strong>模拟版图文档 ↗</strong><span>13 个专题目录 · 55 篇笔记与案例</span></a>
             <a class="mega-item" href="./notes.html"><strong>版图技术笔记 · 5 篇</strong><span>梯度公式 · 屏蔽走线 · Sign-off 清单</span></a>
             <a class="mega-item" href="./layout-tools.html"><strong>版图辅助工具箱</strong><span>电阻匹配计算 · 金属通流估算</span></a>
           </div>
@@ -1613,6 +1632,7 @@
           </div>
           <div class="hero-actions">
             <a class="solid-btn" href="#projects">浏览模块矩阵 ↓</a>
+            <a class="outline-btn" href="/AnalogLayout-OS/">模拟版图文档 ↗</a>
             <a class="outline-btn" href="#match">共质心交互演示</a>
             <a class="outline-btn" href="./notes.html">技术笔记 ↗</a>
             <a class="outline-btn" href="./layout-tools.html">版图工具箱 ↗</a>
@@ -1902,6 +1922,12 @@ island #3 → no DC path</div></div></div>
             <p>多电阻匹配（unit 阵列拆解）与金属通流 via 数量估算，本地运行。</p>
             <span class="entry-arrow">↗</span>
           </a>
+          <a class="entry-card interactive-card reveal" href="/AnalogLayout-OS/">
+            <span class="entry-kicker">LAYOUT DOCS · 55</span>
+            <h3>模拟版图文档</h3>
+            <p>13 大专题目录、Virtuoso/Calibre 实践、实战案例库与中英文术语表。</p>
+            <span class="entry-arrow">↗</span>
+          </a>
           <a class="entry-card interactive-card reveal" href="./index.html">
             <span class="entry-kicker">BACK HOME</span>
             <h3>返回 Horizen5 主页</h3>
@@ -2040,11 +2066,23 @@ island #3 → no DC path</div></div></div>
       }));
 
       document.querySelectorAll('.interactive-card').forEach(card => {
+        let cardRect = null;
+        let moveRaf = 0;
+        let lastX = 0;
+        let lastY = 0;
+        card.addEventListener('pointerenter', () => { cardRect = card.getBoundingClientRect(); }, { passive: true });
+        card.addEventListener('pointerleave', () => { cardRect = null; }, { passive: true });
         card.addEventListener('pointermove', event => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-          card.style.setProperty('--my', `${event.clientY - rect.top}px`);
-        });
+          lastX = event.clientX;
+          lastY = event.clientY;
+          if (moveRaf) return;
+          moveRaf = requestAnimationFrame(() => {
+            moveRaf = 0;
+            if (!cardRect) cardRect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${lastX - cardRect.left}px`);
+            card.style.setProperty('--my', `${lastY - cardRect.top}px`);
+          });
+        }, { passive: true });
       });
 
       const observer = new IntersectionObserver(entries => {
@@ -2256,43 +2294,72 @@ island #3 → no DC path</div></div></div>
         return window.innerWidth > 980 && window.innerHeight >= 640 && !dialog.open;
       }
 
+      let sectionMetrics = [];
+      let lastActiveId = '';
+      let lastToTopVisible = null;
+      let syncRaf = 0;
+
+      function cacheSectionMetrics() {
+        sectionMetrics = snapSections.map(sec => ({
+          id: sec.id,
+          sec,
+          top: sec.offsetTop,
+          bottom: sec.offsetTop + sec.offsetHeight,
+          height: sec.offsetHeight
+        }));
+      }
+
       function revealSection(sec) {
-        if (!sec) return;
+        if (!sec || sec.dataset.revealed) return;
+        sec.dataset.revealed = '1';
         sec.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
       }
 
       function getCurrentSectionIndex() {
+        if (!sectionMetrics.length) cacheSectionMetrics();
         const probeY = window.scrollY + window.innerHeight * 0.42;
         let bestIdx = 0;
         let bestDist = Infinity;
-        snapSections.forEach((sec, idx) => {
-          const top = sec.offsetTop;
-          const bottom = top + sec.offsetHeight;
-          if (probeY >= top && probeY < bottom) {
+        for (let idx = 0; idx < sectionMetrics.length; idx++) {
+          const { top, bottom } = sectionMetrics[idx];
+          if (probeY >= top && probeY < bottom) return idx;
+          const dist = Math.min(Math.abs(probeY - top), Math.abs(probeY - bottom));
+          if (dist < bestDist) {
+            bestDist = dist;
             bestIdx = idx;
-            bestDist = 0;
-          } else if (bestDist > 0) {
-            const dist = Math.min(Math.abs(probeY - top), Math.abs(probeY - bottom));
-            if (dist < bestDist) {
-              bestDist = dist;
-              bestIdx = idx;
-            }
           }
-        });
+        }
         return bestIdx;
       }
 
-      function syncActiveNav() {
+      function syncActiveNavNow() {
         const idx = getCurrentSectionIndex();
-        const activeSec = snapSections[idx];
-        const activeId = activeSec ? `#${activeSec.id}` : '#overview';
-        floatNavLinks.forEach(a => a.classList.toggle('is-current', a.getAttribute('href') === activeId));
-        revealSection(activeSec);
-        const threshold = Math.max(200, overviewSection ? overviewSection.offsetHeight * 0.55 : 0);
-        toTop.classList.toggle('is-visible', window.scrollY > threshold);
+        const activeMeta = sectionMetrics[idx];
+        const activeSec = activeMeta ? activeMeta.sec : snapSections[0];
+        const activeId = activeMeta ? `#${activeMeta.id}` : '#overview';
+        if (activeId !== lastActiveId) {
+          lastActiveId = activeId;
+          floatNavLinks.forEach(a => a.classList.toggle('is-current', a.getAttribute('href') === activeId));
+          revealSection(activeSec);
+        }
+        const ovH = sectionMetrics[0] ? sectionMetrics[0].height : 0;
+        const threshold = Math.max(200, ovH * 0.55);
+        const visible = window.scrollY > threshold;
+        if (visible !== lastToTopVisible) {
+          lastToTopVisible = visible;
+          toTop.classList.toggle('is-visible', visible);
+        }
       }
 
-      function smoothScrollTo(targetY, duration = 740) {
+      function syncActiveNav() {
+        if (syncRaf) return;
+        syncRaf = requestAnimationFrame(() => {
+          syncRaf = 0;
+          syncActiveNavNow();
+        });
+      }
+
+      function smoothScrollTo(targetY, duration = 520) {
         if (scrollRaf) cancelAnimationFrame(scrollRaf);
         const startY = window.scrollY;
         const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -2425,8 +2492,10 @@ island #3 → no DC path</div></div></div>
       });
 
       window.addEventListener('scroll', syncActiveNav, { passive: true });
-      window.addEventListener('resize', syncActiveNav);
+      window.addEventListener('resize', () => { cacheSectionMetrics(); syncActiveNav(); }, { passive: true });
+      window.addEventListener('horizen5:langchange', () => { requestAnimationFrame(() => { cacheSectionMetrics(); syncActiveNavNow(); }); });
       window.addEventListener('load', () => {
+        cacheSectionMetrics();
         if (location.hash) {
           const t = resolveTargetSection(location.hash);
           if (t) {
@@ -2440,9 +2509,10 @@ island #3 → no DC path</div></div></div>
             window.scrollTo({ top: sec.offsetTop, behavior: 'instant' });
           }
         }
-        syncActiveNav();
+        syncActiveNavNow();
       });
-      syncActiveNav();
+      cacheSectionMetrics();
+      syncActiveNavNow();
       toTop.addEventListener('click', () => goToSection(0));
 
       if (overviewSection && 'IntersectionObserver' in window) {

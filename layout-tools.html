@@ -18,7 +18,8 @@
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
   <style>
     :root {
       --bg: #070708;
@@ -226,8 +227,9 @@
       z-index: 100;
       background: var(--header-grad);
       border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(14px) saturate(120%);
+      backdrop-filter: blur(8px);
       transform: translateZ(0);
+      contain: layout style;
       contain: layout style;
     }
 
@@ -361,6 +363,7 @@
     }
 
     .outline-btn:hover { border-color: rgba(183,156,255,.48); }
+    .nav-trigger-wiki { display: inline-flex; align-items: center; gap: 4px; }
 
     .mobile-toggle,
     .header-theme-toggle {
@@ -483,7 +486,7 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       background: var(--float-bg);
-      backdrop-filter: blur(12px) saturate(120%);
+      backdrop-filter: blur(8px);
       box-shadow: 0 16px 40px rgba(0,0,0,.15);
       color: var(--text);
       cursor: pointer;
@@ -605,10 +608,10 @@
     .mega-panel.leave-left { animation: leaveLeft .32s var(--ease) both; }
     .mega-panel.leave-right { animation: leaveRight .32s var(--ease) both; }
 
-    @keyframes enterRight { from { opacity: 0; transform: translateX(28px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-    @keyframes enterLeft { from { opacity: 0; transform: translateX(-28px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-    @keyframes leaveLeft { to { opacity: 0; transform: translateX(-24px); filter: blur(3px); } }
-    @keyframes leaveRight { to { opacity: 0; transform: translateX(24px); filter: blur(3px); } }
+    @keyframes enterRight { from { opacity: 0; transform: translate3d(24px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes enterLeft { from { opacity: 0; transform: translate3d(-24px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes leaveLeft { to { opacity: 0; transform: translate3d(-20px, 0, 0); } }
+    @keyframes leaveRight { to { opacity: 0; transform: translate3d(20px, 0, 0); } }
 
     .hero {
       min-height: 780px;
@@ -1357,6 +1360,7 @@
         <a class="nav-trigger" href="./index.html#home">首页</a>
         <a class="nav-trigger" href="./index.html#software" data-menu="software" aria-expanded="false">软件与工具</a>
         <a class="nav-trigger is-page-active" href="./layout.html" data-menu="layout" aria-expanded="false">模拟版图</a>
+        <a class="nav-trigger nav-trigger-wiki" href="/AnalogLayout-OS/">版图文档 ↗</a>
         <a class="nav-trigger" href="./index.html#contact" data-menu="contact" aria-expanded="false">关于与联系</a>
       </nav>
 
@@ -1374,6 +1378,7 @@
       <a href="./layout.html">模拟版图专刊</a>
       <a href="./notes.html">版图技术笔记</a>
       <a href="./layout-tools.html">版图工具箱</a>
+      <a href="/AnalogLayout-OS/">模拟版图文档</a>
       <a href="./tools.html">在线工具中心</a>
       <a href="./index.html#contact">关于与联系</a>
     </div>
@@ -1415,6 +1420,7 @@
           </div>
           <div class="mega-group">
             <div class="mega-kicker">Notes & Tools</div>
+            <a class="mega-item" href="/AnalogLayout-OS/"><strong>模拟版图文档 ↗</strong><span>13 个专题目录 · 55 篇笔记与案例</span></a>
             <a class="mega-item" href="./notes.html"><strong>版图技术笔记 · 5 篇</strong><span>梯度公式 · 屏蔽走线 · Sign-off 清单</span></a>
             <a class="mega-item" href="./layout-tools.html"><strong>版图辅助工具箱</strong><span>当前页面 · 电阻匹配与通流估算</span></a>
           </div>
