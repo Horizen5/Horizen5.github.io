@@ -1953,7 +1953,7 @@
 
       // ----- 工具 #3: 格点吸附 & DBU 坐标检查器 -----
       function runGridCheck() {
-        const en = isEn();
+        const en = isEnLang();
         const dbuUm = Math.max(1e-6, (parseFloat(document.getElementById('dbuNm').value) || 1) / 1000);
         const snap = Math.max(1e-6, parseFloat(document.getElementById('snapGrid').value) || 0.005);
         const mfg = Math.max(1e-6, parseFloat(document.getElementById('mfgGrid').value) || 0.005);
@@ -2025,18 +2025,18 @@
 
       function renderBkCode() {
         const chosen = BK_ITEMS.filter(x => bkSelected.has(x.id));
-        const header = isEn()
+        const header = isEnLang()
           ? ';; Paste into ~/.cdsinit (IC6.1.8 verified, keeps F3 safe)\n'
           : ';; 粘贴至 ~/.cdsinit（IC6.1.8 核验，保留 F3 弹窗）\n';
         const lines = chosen.map(x => `hiSetBindKey("${x.ctx}" "${x.raw}" "${x.cmd.replace(/"/g, '\\"')}")`);
         document.getElementById('bkCodeOut').textContent = chosen.length
           ? header + lines.join('\n')
-          : (isEn() ? ';; Check items above to generate .cdsinit snippet.' : ';; 勾选上方条目即可生成 .cdsinit 片段。');
+          : (isEnLang() ? ';; Check items above to generate .cdsinit snippet.' : ';; 勾选上方条目即可生成 .cdsinit 片段。');
       }
 
       function renderBkList() {
         const q = (document.getElementById('bkSearch').value || '').trim().toLowerCase();
-        const en = isEn();
+        const en = isEnLang();
         const list = BK_ITEMS.filter(x => {
           if (bkCtx === 'conflict' && x.tag !== 'conflict') return false;
           if (bkCtx !== 'all' && bkCtx !== 'conflict' && x.ctx !== bkCtx) return false;
@@ -2079,7 +2079,7 @@
         try {
           await navigator.clipboard.writeText(document.getElementById('bkCodeOut').textContent);
           const old = btn.textContent;
-          btn.textContent = isEn() ? 'Copied!' : '已复制 ✓';
+          btn.textContent = isEnLang() ? 'Copied!' : '已复制 ✓';
           setTimeout(() => { btn.textContent = old; }, 1400);
         } catch (e) {}
       });
