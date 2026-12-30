@@ -1232,6 +1232,30 @@
     .res-line .highlight { color: var(--err); font-weight: 700; }
     .array-box { margin-top: 8px; padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--cyan); font: 600 12px/1.6 JetBrains Mono, monospace; word-break: break-all; }
     .tool-note { margin-top: 14px; color: var(--faint); font-size: 12px; line-height: 1.6; }
+    .tool-panel textarea { width: 100%; min-height: 92px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-3); color: var(--text); font: 500 12.5px/1.55 JetBrains Mono, monospace; outline: none; resize: vertical; transition: border-color .2s ease; }
+    .tool-panel textarea:focus { border-color: var(--violet); }
+    .tool-panel .tool-btn-ghost { width: auto; min-height: 34px; margin: 0; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--btn-outline-bg); color: var(--text); font: 600 12px/1 inherit; cursor: pointer; transition: border-color .18s ease, background .18s ease; }
+    .tool-panel .tool-btn-ghost:hover { border-color: var(--cyan); }
+    .tool-panel .tool-btn-ghost.active { border-color: var(--violet); background: var(--violet); color: #0a0a0c; }
+    .svg-array-wrap { margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow-x: auto; }
+    .grid-res-table { width: 100%; border-collapse: collapse; margin-top: 8px; font: 500 12px/1.5 JetBrains Mono, monospace; }
+    .grid-res-table th, .grid-res-table td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; }
+    .grid-res-table th { color: var(--faint); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+    .badge-pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font: 700 10px/1.2 JetBrains Mono, monospace; }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+    .badge-err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-line); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-line); }
+    .bk-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .bk-toolbar input[type="search"] { flex: 1 1 220px; }
+    .bk-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .bk-list { max-height: 360px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .bk-row { display: grid; grid-template-columns: 30px 92px 88px 1fr minmax(140px, 1fr); gap: 8px; align-items: center; padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .bk-row:last-child { border-bottom: 0; }
+    .bk-row.is-conflict { background: var(--warn-bg); }
+    .bk-kbd { display: inline-block; padding: 3px 6px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-3); font: 700 11px/1.2 JetBrains Mono, monospace; color: var(--text); }
+    .bk-cmd-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cyan); font: 500 11px/1.3 JetBrains Mono, monospace; }
+    .bk-code-out { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--cyan); font: 500 11.5px/1.55 JetBrains Mono, monospace; white-space: pre-wrap; max-height: 220px; overflow: auto; }
+    @media (max-width: 720px) { .bk-row { grid-template-columns: 28px 1fr; } .bk-row .bk-cmd-txt { grid-column: 1 / -1; } }
 
     .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .skill-panel { padding: 35px; border-radius: 24px; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
@@ -1420,7 +1444,7 @@
           </div>
           <div class="mega-group">
             <div class="mega-kicker">Notes & Tools</div>
-            <a class="mega-item" href="/AnalogLayout-OS/"><strong>模拟版图文档 ↗</strong><span>13 个专题目录 · 55 篇笔记与案例</span></a>
+            <a class="mega-item" href="/AnalogLayout-OS/"><strong>模拟版图文档 ↗</strong><span>13 个专题目录 · 87 篇笔记与案例</span></a>
             <a class="mega-item" href="./notes.html"><strong>版图技术笔记 · 5 篇</strong><span>梯度公式 · 屏蔽走线 · Sign-off 清单</span></a>
             <a class="mega-item" href="./layout-tools.html"><strong>版图辅助工具箱</strong><span>当前页面 · 电阻匹配与通流估算</span></a>
           </div>
@@ -1448,10 +1472,12 @@
         <a class="crumb" href="./layout.html">← 返回模拟版图专刊</a>
         <div class="eyebrow">Layout tools</div>
         <h1>版图<span class="gradient-text">工具箱。</span></h1>
-        <p>两个即开即用的计算工具：多电阻匹配的 unit 阵列拆解，与电源路径 via 阵列的通流估算。全部在浏览器本地计算，不上传任何数据。</p>
+        <p>四个即开即用的本地工具：金属通流 via 估算、多电阻共质心拆解（含 SVG 阵列预览）、DBU/格点 Off-Grid 检查器，以及 IC618 快捷键速查与 `.cdsinit` 生成器。全部浏览器本地计算，不上传任何数据。</p>
         <div class="page-meta">
           <span>RESISTOR MATCHING</span>
           <span>VIA CURRENT</span>
+          <span>OFF-GRID CHECK</span>
+          <span>BINDKEYS STUDIO</span>
           <span>LOCAL · NO UPLOAD</span>
         </div>
       </div>
@@ -1554,8 +1580,58 @@
               <hr style="border: 0; border-top: 1px dashed var(--line); margin: 8px 0;">
               <div style="font-weight: bold; font-size: 12px; margin-top: 6px; color: var(--muted);">一维共质心排布参考 (含两端 Dummy):</div>
               <div class="array-box" id="arraySeq"></div>
+              <div class="svg-array-wrap" id="arraySvgWrap"></div>
             </div>
             <p class="tool-note">排布含义：每路电阻拆成左右对称两段绕中心分布、两端补 dummy，消除一阶工艺梯度——原理见 <a href="./notes.html">技术笔记 N.01</a>。公式参数来自前两个电阻的实测拟合，替换为你的工艺数据即可复用。</p>
+          </div>
+
+          <div class="tool-panel interactive-card reveal" id="gridTool">
+            <div class="tool-panel-head">
+              <span class="tool-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg></span>
+              <div><h3>格点吸附 &amp; DBU 检查器</h3><small>OFF-GRID &amp; DBU CHECKER · CASE-001</small></div>
+            </div>
+            <p class="tool-desc">输入工艺的 DBU、Snap Grid 与 Manufacturing Grid，粘贴一批 <code>x, y</code> 坐标，即时检测是否落在格点上、偏差几个 DBU 以及建议吸附值（纯本地只读校验）。</p>
+            <div class="form-grid" style="margin-bottom:12px;">
+              <div class="form-group"><label>DBU (nm/单位)</label><input type="number" id="dbuNm" value="1" min="0.1" step="0.1"></div>
+              <div class="form-group"><label>Snap Grid (μm)</label><input type="number" id="snapGrid" value="0.005" min="0.001" step="0.001"></div>
+              <div class="form-group"><label>Mfg Grid (μm)</label><input type="number" id="mfgGrid" value="0.005" min="0.001" step="0.001"></div>
+            </div>
+            <div class="form-group">
+              <label>待检坐标（每行一对 x, y，单位 μm）</label>
+              <textarea id="coordInput">10.250, 20.125
+10.251, 20.125
+3.005, 8.004
+0.000, -1.235</textarea>
+            </div>
+            <button type="button" class="tool-btn" id="gridCheckBtn">执行只读格点检测</button>
+            <div class="result-box show" id="gridResultBox" style="margin-top:12px;">
+              <div class="res-line" id="gridSummary"></div>
+              <div style="overflow-x:auto;"><table class="grid-res-table" id="gridTable"></table></div>
+            </div>
+            <p class="tool-note">⚠️ 纪律提醒：<b>实例原点 off-grid ≠ 内部几何违例</b>；在确认本 PDK 的真实 Mfg Grid 与 DRC deck 规则前，切勿批量强制吸附移动版图。</p>
+          </div>
+
+          <div class="tool-panel interactive-card reveal" id="bindkeyTool">
+            <div class="tool-panel-head">
+              <span class="tool-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="9" x2="6.01" y2="9"/><line x1="10" y1="9" x2="10.01" y2="9"/><line x1="14" y1="9" x2="14.01" y2="9"/><line x1="18" y1="9" x2="18.01" y2="9"/><line x1="7" y1="15" x2="17" y2="15"/></svg></span>
+              <div><h3>IC618 快捷键速查 &amp; .cdsinit 生成器</h3><small>BINDKEYS STUDIO · VERIFIED IC6.1.8</small></div>
+            </div>
+            <p class="tool-desc">整合 IC6.1.8 官方样本与实战 <code>bk.il</code> 高频绑定，标注跨窗口冲突（<code>Shift+S</code>、<code>F3</code> 等）；勾选条目即可实时生成可安全粘进 <code>~/.cdsinit</code> 的代码。</p>
+            <div class="bk-toolbar">
+              <input type="search" id="bkSearch" placeholder="搜索按键 / 命令 / 中文说明（如 Shift+S, markNet, chop）...">
+              <button type="button" class="tool-btn-ghost" id="bkSelectRec">推荐勾选</button>
+              <button type="button" class="tool-btn-ghost" id="bkCopyBtn">复制 .cdsinit 片段</button>
+            </div>
+            <div class="bk-tabs" id="bkTabs">
+              <button type="button" class="tool-btn-ghost active" data-ctx="all">全部</button>
+              <button type="button" class="tool-btn-ghost" data-ctx="Layout">Layout</button>
+              <button type="button" class="tool-btn-ghost" data-ctx="Schematics">Schematics</button>
+              <button type="button" class="tool-btn-ghost" data-ctx="Palette">Palette</button>
+              <button type="button" class="tool-btn-ghost" data-ctx="conflict">⚠ 冲突预警</button>
+            </div>
+            <div class="bk-list" id="bkList"></div>
+            <pre class="bk-code-out" id="bkCodeOut"></pre>
+            <p class="tool-note">完整 802 条上下文分析与交互表见 <a href="/AnalogLayout-OS/01_Virtuoso_Operations/01_shortcuts_mouse/bk_full_reference">AnalogLayout OS · 01-01 快捷键总表</a>。</p>
           </div>
 
         </div>
@@ -1827,11 +1903,172 @@
         const arr = ['[Dummy]'].concat(left, mid, right, ['[Dummy]']);
         document.getElementById('arraySeq').innerText = arr.join(' - ');
 
+        // SVG 可视化一维共质心阵列图
+        const svgWrap = document.getElementById('arraySvgWrap');
+        if (svgWrap) {
+          const palette = ['#8da2ff', '#ffb374', '#76e6ad', '#b79cff', '#76e4f7', '#ff8f8f'];
+          const cellW = 46, cellH = 44, gap = 6, pad = 12;
+          const totalW = pad * 2 + arr.length * cellW + (arr.length - 1) * gap;
+          let rects = '';
+          arr.forEach((lbl, idx) => {
+            const x = pad + idx * (cellW + gap);
+            const isD = lbl === '[Dummy]';
+            const rIdx = isD ? -1 : (parseInt(lbl.slice(1), 10) - 1);
+            const fill = isD ? 'rgba(128,128,140,.22)' : palette[Math.max(0, rIdx) % palette.length];
+            const txtColor = isD ? '#97979f' : '#0a0a0c';
+            const dash = isD ? 'stroke-dasharray="4 2" stroke="#66666f"' : 'stroke="rgba(255,255,255,.22)"';
+            rects += `<rect x="${x}" y="12" width="${cellW}" height="${cellH}" rx="7" fill="${fill}" ${dash} stroke-width="1"/>` +
+              `<text x="${x + cellW / 2}" y="38" text-anchor="middle" fill="${txtColor}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">${isD ? 'D' : lbl}</text>`;
+          });
+          const cx = totalW / 2;
+          svgWrap.innerHTML = `<svg width="${totalW}" height="74" viewBox="0 0 ${totalW} 74" role="img" aria-label="1D common centroid array">` +
+            rects +
+            `<line x1="${cx}" y1="4" x2="${cx}" y2="66" stroke="#76e4f7" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>` +
+            `<text x="${cx}" y="72" text-anchor="middle" fill="#76e4f7" font-family="JetBrains Mono, monospace" font-size="9">CENTER AXIS</text></svg>`;
+        }
+
         document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
       document.getElementById('resCalcBtn').addEventListener('click', calculateMatching);
+
+      // ----- 工具 #3: 格点吸附 & DBU 坐标检查器 -----
+      function runGridCheck() {
+        const en = isEn();
+        const dbuUm = Math.max(1e-6, (parseFloat(document.getElementById('dbuNm').value) || 1) / 1000);
+        const snap = Math.max(1e-6, parseFloat(document.getElementById('snapGrid').value) || 0.005);
+        const mfg = Math.max(1e-6, parseFloat(document.getElementById('mfgGrid').value) || 0.005);
+        const raw = (document.getElementById('coordInput').value || '').split(/\r?\n/);
+        const rows = [];
+        let okCnt = 0, offCnt = 0;
+
+        raw.forEach((line, idx) => {
+          const clean = line.trim();
+          if (!clean) return;
+          const parts = clean.split(/[\s,;()]+/).filter(Boolean).map(Number);
+          if (parts.length < 2 || parts.some(isNaN)) return;
+          const [x, y] = parts;
+          const rxMfg = Math.round(x / mfg) * mfg;
+          const ryMfg = Math.round(y / mfg) * mfg;
+          const dx = x - rxMfg;
+          const dy = y - ryMfg;
+          const isMfgOk = Math.abs(dx) < dbuUm * 0.2 && Math.abs(dy) < dbuUm * 0.2;
+          const isSnapOk = Math.abs(x - Math.round(x / snap) * snap) < dbuUm * 0.2 && Math.abs(y - Math.round(y / snap) * snap) < dbuUm * 0.2;
+          const dxDbu = Math.round(dx / dbuUm);
+          const dyDbu = Math.round(dy / dbuUm);
+          if (isMfgOk) okCnt++; else offCnt++;
+          rows.push({ idx: idx + 1, x, y, isMfgOk, isSnapOk, dxDbu, dyDbu, rxMfg, ryMfg });
+        });
+
+        const sumEl = document.getElementById('gridSummary');
+        const tblEl = document.getElementById('gridTable');
+        sumEl.innerHTML = en
+          ? `Checked <b>${rows.length}</b> pts · On-Mfg: <b style="color:var(--ok)">${okCnt}</b> · Off-Mfg: <b style="color:${offCnt ? 'var(--err)' : 'var(--ok)'}">${offCnt}</b>`
+          : `已检测 <b>${rows.length}</b> 组坐标 · Mfg 合规: <b style="color:var(--ok)">${okCnt}</b> · 偏离 Mfg: <b style="color:${offCnt ? 'var(--err)' : 'var(--ok)'}">${offCnt}</b>`;
+        let html = `<thead><tr><th>#</th><th>${en ? 'Input (μm)' : '输入 (μm)'}</th><th>${en ? 'Status' : '状态'}</th><th>${en ? 'Delta (DBU)' : '偏差 (DBU)'}</th><th>${en ? 'Snap Suggest' : '建议 Mfg 值'}</th></tr></thead><tbody>`;
+        rows.forEach(r => {
+          const badge = r.isMfgOk
+            ? `<span class="badge-pill badge-ok">${r.isSnapOk ? 'ON-GRID' : 'MFG OK'}</span>`
+            : `<span class="badge-pill badge-err">OFF-GRID</span>`;
+          html += `<tr><td>${r.idx}</td><td>${r.x.toFixed(4)}, ${r.y.toFixed(4)}</td><td>${badge}</td><td>(${r.dxDbu >= 0 ? '+' : ''}${r.dxDbu}, ${r.dyDbu >= 0 ? '+' : ''}${r.dyDbu})</td><td>${r.rxMfg.toFixed(4)}, ${r.ryMfg.toFixed(4)}</td></tr>`;
+        });
+        html += '</tbody>';
+        tblEl.innerHTML = html;
+      }
+      document.getElementById('gridCheckBtn').addEventListener('click', runGridCheck);
+      ['dbuNm', 'snapGrid', 'mfgGrid'].forEach(id => document.getElementById(id).addEventListener('input', runGridCheck));
+      runGridCheck();
+
+      // ----- 工具 #4: IC618 快捷键速查 & .cdsinit 生成器 -----
+      const BK_ITEMS = [
+        { id: 'l_mark', ctx: 'Layout', key: '5', raw: '<Key>5', cmd: 'leHiMarkNet()', zh: 'Mark Net 高亮网络', en: 'Mark Net', rec: true, tag: 'custom' },
+        { id: 'l_unm', ctx: 'Layout', key: '6', raw: '<Key>6', cmd: 'leHiUnmarkNet()', zh: '取消单个高亮', en: 'Unmark single net', rec: true, tag: 'custom' },
+        { id: 'l_unmall', ctx: 'Layout', key: '0', raw: '<Key>0', cmd: 'leHiUnmarkNetAll()', zh: '清空全部 Mark Net 高亮', en: 'Unmark all nets', rec: true, tag: 'custom' },
+        { id: 'l_search', ctx: 'Layout', key: 'Shift+S', raw: 'Shift<Key>S', cmd: 'leHiSearch()', zh: '版图搜索（⚠原理图为保存）', en: 'Search (⚠Save in Sch)', rec: true, tag: 'conflict' },
+        { id: 'l_f3', ctx: 'Layout', key: 'F3', raw: '<Key>F3', cmd: 'hiToggleEnterForm()', zh: '恢复选项弹窗（防 bk.il 覆写）', en: 'Restore option form popup', rec: true, tag: 'conflict' },
+        { id: 'l_drd', ctx: 'Layout', key: 'Ctrl+E', raw: 'Ctrl<Key>E', cmd: 'leToggleDrdMode()', zh: '切换 DRD (Notify ↔ Enforce)', en: 'Toggle DRD mode', rec: true, tag: 'default' },
+        { id: 'l_chop', ctx: 'Layout', key: 'Shift+C', raw: 'Shift<Key>C', cmd: 'leHiChop()', zh: 'Chop 裁剪（F3 选 line）', en: 'Chop (F3 for line)', rec: false, tag: 'default' },
+        { id: 'l_align', ctx: 'Layout', key: 'a', raw: '<Key>a', cmd: 'leHiQuickAlign()', zh: '快速对齐', en: 'Quick Align', rec: false, tag: 'default' },
+        { id: 'l_move', ctx: 'Layout', key: 'm', raw: '<Key>m', cmd: 'leHiMove()', zh: '移动（⚠原理图为拉伸）', en: 'Move (⚠Stretch in Sch)', rec: false, tag: 'conflict' },
+        { id: 'l_stretch', ctx: 'Layout', key: 's', raw: '<Key>s', cmd: 'leHiStretch()', zh: '拉伸边缘', en: 'Stretch', rec: false, tag: 'default' },
+        { id: 'l_cyc', ctx: 'Layout', key: 'Ctrl+Y', raw: 'Ctrl<Key>y', cmd: 'geCycleSelectNext()', zh: '叠层穿透轮选', en: 'Cycle select underneath', rec: true, tag: 'default' },
+        { id: 'l_fgr', ctx: 'Layout', key: 'Shift+G', raw: 'Shift<Key>G', cmd: 'leHiCreateGuardRing()', zh: '创建流体保护环 FGR', en: 'Create fluid guard ring', rec: true, tag: 'custom' },
+        { id: 'l_via', ctx: 'Layout', key: 'Ctrl+O', raw: 'Ctrl<Key>o', cmd: 'geSelectViaPile()', zh: '选中整摞叠孔', en: 'Select via pile', rec: false, tag: 'default' },
+        { id: 'l_clr_h', ctx: 'Layout', key: 'Ctrl+Shift+K', raw: 'Ctrl Shift<Key>K', cmd: 'leHiClearMeasurementInHier()', zh: '清除全层次标尺', en: 'Clear rulers in hierarchy', rec: false, tag: 'default' },
+        { id: 'l_cmp_l', ctx: 'Layout', key: 'Ctrl+Shift+H', raw: 'Ctrl Shift<Key>H', cmd: "drdCompactSelSet('left)", zh: 'DRD 1-D 向左紧凑', en: 'DRD 1-D compact left', rec: false, tag: 'default' },
+        { id: 's_save', ctx: 'Schematics', key: 'Shift+S', raw: 'Shift<Key>S', cmd: '_schHiSave()', zh: '保存原理图（⚠版图为搜索）', en: 'Save (⚠Search in Layout)', rec: false, tag: 'conflict' },
+        { id: 's_chk', ctx: 'Schematics', key: 'Shift+X', raw: 'Shift<Key>X', cmd: 'schHiCheckAndSave()', zh: 'Check & Save', en: 'Check & Save', rec: false, tag: 'default' },
+        { id: 's_tog', ctx: 'Schematics', key: '=', raw: '<Key>=', cmd: 'schHiOpenSymbolOrSchematicView(geGetEditCellView() hiGetCurrentWindow())', zh: '切换 Schematic ↔ Symbol', en: 'Toggle Sch ↔ Symbol', rec: true, tag: 'default' },
+        { id: 'p_ls', ctx: 'Palette', key: 'Shift+S', raw: 'Shift<Key>S', cmd: 'pteSaveLayerSet()', zh: '保存图层集（⚠冲突）', en: 'Save Layer Set (⚠conflict)', rec: false, tag: 'conflict' },
+      ];
+      let bkCtx = 'all';
+      const bkSelected = new Set(BK_ITEMS.filter(x => x.rec).map(x => x.id));
+
+      function renderBkCode() {
+        const chosen = BK_ITEMS.filter(x => bkSelected.has(x.id));
+        const header = isEn()
+          ? ';; Paste into ~/.cdsinit (IC6.1.8 verified, keeps F3 safe)\n'
+          : ';; 粘贴至 ~/.cdsinit（IC6.1.8 核验，保留 F3 弹窗）\n';
+        const lines = chosen.map(x => `hiSetBindKey("${x.ctx}" "${x.raw}" "${x.cmd.replace(/"/g, '\\"')}")`);
+        document.getElementById('bkCodeOut').textContent = chosen.length
+          ? header + lines.join('\n')
+          : (isEn() ? ';; Check items above to generate .cdsinit snippet.' : ';; 勾选上方条目即可生成 .cdsinit 片段。');
+      }
+
+      function renderBkList() {
+        const q = (document.getElementById('bkSearch').value || '').trim().toLowerCase();
+        const en = isEn();
+        const list = BK_ITEMS.filter(x => {
+          if (bkCtx === 'conflict' && x.tag !== 'conflict') return false;
+          if (bkCtx !== 'all' && bkCtx !== 'conflict' && x.ctx !== bkCtx) return false;
+          if (!q) return true;
+          return [x.ctx, x.key, x.cmd, x.zh, x.en].join(' ').toLowerCase().includes(q);
+        });
+        const el = document.getElementById('bkList');
+        el.innerHTML = list.map(x => `
+          <label class="bk-row${x.tag === 'conflict' ? ' is-conflict' : ''}">
+            <input type="checkbox" data-bkid="${x.id}" ${bkSelected.has(x.id) ? 'checked' : ''}>
+            <span><span class="badge-pill ${x.tag === 'conflict' ? 'badge-warn' : 'badge-ok'}">${x.ctx}</span></span>
+            <span><kbd class="bk-kbd">${x.key}</kbd></span>
+            <span>${en ? x.en : x.zh}</span>
+            <span class="bk-cmd-txt" title="${x.cmd.replace(/"/g, '&quot;')}">${x.cmd}</span>
+          </label>
+        `).join('') || `<div style="padding:18px;text-align:center;color:var(--faint);font-size:12px;">${en ? 'No matching bindkeys.' : '未找到匹配快捷键。'}</div>`;
+        el.querySelectorAll('input[data-bkid]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            if (cb.checked) bkSelected.add(cb.dataset.bkid); else bkSelected.delete(cb.dataset.bkid);
+            renderBkCode();
+          });
+        });
+        renderBkCode();
+      }
+      document.getElementById('bkSearch').addEventListener('input', renderBkList);
+      document.getElementById('bkTabs').querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bkCtx = btn.dataset.ctx;
+          document.getElementById('bkTabs').querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+          renderBkList();
+        });
+      });
+      document.getElementById('bkSelectRec').addEventListener('click', () => {
+        bkSelected.clear();
+        BK_ITEMS.filter(x => x.rec).forEach(x => bkSelected.add(x.id));
+        renderBkList();
+      });
+      document.getElementById('bkCopyBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('bkCopyBtn');
+        try {
+          await navigator.clipboard.writeText(document.getElementById('bkCodeOut').textContent);
+          const old = btn.textContent;
+          btn.textContent = isEn() ? 'Copied!' : '已复制 ✓';
+          setTimeout(() => { btn.textContent = old; }, 1400);
+        } catch (e) {}
+      });
+      renderBkList();
+
       window.addEventListener('horizen5:langchange', () => {
         calcVias();
+        runGridCheck();
+        renderBkList();
         if (document.getElementById('resultBox').classList.contains('show')) calculateMatching();
       });
       // ----- Theme toggle (light / dark) -----
