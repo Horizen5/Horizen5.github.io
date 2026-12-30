@@ -1278,10 +1278,10 @@
     .tool-panel .tool-panel-head .tool-ico { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-3); color: var(--cyan); font-size: 18px; }
     .tool-panel .tool-panel-head h3 { font-size: 19px; }
     .tool-panel .tool-panel-head small { display: block; margin-top: 3px; color: var(--faint); font: 600 9px/1 JetBrains Mono, monospace; letter-spacing: .1em; }
-    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .form-group label { color: var(--faint); font: 600 10px/1.4 JetBrains Mono, monospace; letter-spacing: .06em; }
-    .tool-panel input, .tool-panel select { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-3); color: var(--text); font: 500 13px/1.4 JetBrains Mono, monospace; outline: none; transition: border-color .2s ease; }
+    .tool-panel input, .tool-panel select { width: 100%; min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-3); color: var(--text); font: 500 13px/1.4 JetBrains Mono, monospace; outline: none; transition: border-color .2s ease; }
     .tool-panel input:focus, .tool-panel select:focus { border-color: var(--violet); }
     .res-card { padding: 16px; border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: 12px; margin-bottom: 10px; }
     .res-card .res-title { margin-bottom: 10px; color: var(--blue); font: 700 11px/1 JetBrains Mono, monospace; letter-spacing: .08em; }
