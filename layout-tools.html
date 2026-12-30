@@ -1444,7 +1444,7 @@
           </div>
           <div class="mega-group">
             <div class="mega-kicker">Notes & Tools</div>
-            <a class="mega-item" href="/AnalogLayout-OS/"><strong>模拟版图文档 ↗</strong><span>13 个专题目录 · 87 篇笔记与案例</span></a>
+            <a class="mega-item" href="/AnalogLayout-OS/"><strong>模拟版图文档 ↗</strong><span>13 个专题目录 · 94 篇笔记与案例</span></a>
             <a class="mega-item" href="./notes.html"><strong>版图技术笔记 · 5 篇</strong><span>梯度公式 · 屏蔽走线 · Sign-off 清单</span></a>
             <a class="mega-item" href="./layout-tools.html"><strong>版图辅助工具箱</strong><span>当前页面 · 电阻匹配与通流估算</span></a>
           </div>
@@ -1472,7 +1472,7 @@
         <a class="crumb" href="./layout.html">← 返回模拟版图专刊</a>
         <div class="eyebrow">Layout tools</div>
         <h1>版图<span class="gradient-text">工具箱。</span></h1>
-        <p>四个即开即用的本地工具：金属通流 via 估算、多电阻共质心拆解（含 SVG 阵列预览）、DBU/格点 Off-Grid 检查器，以及 IC618 快捷键速查与 `.cdsinit` 生成器。全部浏览器本地计算，不上传任何数据。</p>
+        <p>五个即开即用的本地工具：金属通流 via 估算、IR Drop &amp; EM 线宽估算、多电阻共质心拆解（含 SVG 阵列预览）、DBU/格点 Off-Grid 检查器，以及 IC618 快捷键速查与 `.cdsinit` 生成器。全部浏览器本地计算，不上传任何数据。</p>
         <div class="page-meta">
           <span>RESISTOR MATCHING</span>
           <span>VIA CURRENT</span>
@@ -1500,6 +1500,26 @@
             </div>
             <div class="via-out-big" id="viaOut" aria-live="polite"><b>N = 9</b><small>VIAS · DERATING ×1.5</small></div>
             <p class="tool-note">不同金属层 / 通孔层的单孔上限不同，以所用工艺 Design Rule Manual 的限值为准；阵列排布尽量接近方形，避免单一方向长链造成的热集中。</p>
+          </div>
+
+          <div class="tool-panel interactive-card reveal" id="irTool">
+            <div class="tool-panel-head">
+              <span class="tool-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+              <div><h3>金属走线 IR Drop &amp; EM 估算</h3><small>METAL RESISTANCE · ΔV · J</small></div>
+            </div>
+            <p class="tool-desc">估算供电/大电流走线电阻、压降与电流密度：<code>R = R□ × (L/W + 0.56×拐角)</code>、<code>ΔV = I × R</code>、<code>J = I / W</code>。</p>
+            <div class="form-grid" style="margin-bottom:10px;">
+              <div class="form-group"><label>电流 I (mA)</label><input type="number" id="irI" value="20" min="0" step="0.5"></div>
+              <div class="form-group"><label>方阻 R□ (mΩ/□)</label><input type="number" id="irRs" value="80" min="0.1" step="1"></div>
+              <div class="form-group"><label>90° 拐角数</label><input type="number" id="irBends" value="2" min="0" step="1"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>走线长度 L (μm)</label><input type="number" id="irL" value="200" min="0.1" step="1"></div>
+              <div class="form-group"><label>走线宽度 W (μm)</label><input type="number" id="irW" value="4" min="0.05" step="0.1"></div>
+              <div class="form-group"><label>参考限值 Jmax (mA/μm)</label><input type="number" id="irJmax" value="2" min="0.1" step="0.1"></div>
+            </div>
+            <div class="via-out-big" id="irOut" aria-live="polite"><b>ΔV = 81.8 mV</b><small>R = 4.09 Ω · J = 5.00 mA/μm</small></div>
+            <p class="tool-note">原理与均流规范见 <a href="/AnalogLayout-OS/06_Power_And_High_Current/03_electromigration/ir_drop_em_via_array">AnalogLayout OS · 06 IR Drop / EM / Via Array</a>。具体 R□ 与 Jmax 以目标工艺 DRM 为准。</p>
           </div>
 
           <div class="tool-panel interactive-card reveal">
@@ -2065,8 +2085,28 @@
       });
       renderBkList();
 
+      function calcIrDrop() {
+        const I = Math.max(0, parseFloat(document.getElementById('irI').value) || 0); // mA
+        const rs = Math.max(0.001, parseFloat(document.getElementById('irRs').value) || 80) / 1000; // Ω/sq
+        const bends = Math.max(0, parseInt(document.getElementById('irBends').value, 10) || 0);
+        const L = Math.max(0, parseFloat(document.getElementById('irL').value) || 0);
+        const W = Math.max(0.001, parseFloat(document.getElementById('irW').value) || 1);
+        const jMax = Math.max(0.001, parseFloat(document.getElementById('irJmax').value) || 2);
+        const sq = (L / W) + 0.56 * bends;
+        const R = rs * sq; // Ω
+        const dvMv = I * R; // mA * Ω = mV
+        const J = I / W; // mA/μm
+        const over = J > jMax;
+        const out = document.getElementById('irOut');
+        out.innerHTML = `<b style="color:${over ? 'var(--err)' : 'var(--ok)'}">ΔV = ${dvMv.toFixed(1)} mV</b>` +
+          `<small>R = ${R.toFixed(2)} Ω (${sq.toFixed(1)}□) · J = ${J.toFixed(2)} mA/μm ${over ? '⚠ > Jmax' : '✓ OK'}</small>`;
+      }
+      ['irI', 'irRs', 'irBends', 'irL', 'irW', 'irJmax'].forEach(id => document.getElementById(id).addEventListener('input', calcIrDrop));
+      calcIrDrop();
+
       window.addEventListener('horizen5:langchange', () => {
         calcVias();
+        calcIrDrop();
         runGridCheck();
         renderBkList();
         if (document.getElementById('resultBox').classList.contains('show')) calculateMatching();
