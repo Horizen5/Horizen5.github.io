@@ -1211,6 +1211,68 @@
     .note-article .note-panel { display: block; padding: 0; }
 
     /* ===== 版图工具箱表单 ===== */
+    .tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: stretch; }
+    .tool-panel { display: flex; flex-direction: column; padding: 30px; border: 1px solid var(--line); border-radius: 22px; background: var(--card-bg); transition: border-color .22s ease, transform .22s ease; }
+    .tool-panel:hover { border-color: var(--line-strong); }
+    .tool-panel.span-full { grid-column: 1 / -1; }
+    .tool-panel .tool-desc { margin-bottom: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+    .tool-panel .tool-desc code { padding: 2px 6px; border-radius: 6px; background: var(--surface-3); color: var(--cyan); font: 600 12px/1.3 JetBrains Mono, monospace; }
+    .via-out-big { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 18px; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); }
+    .via-out-big b { font: 800 28px/1.15 JetBrains Mono, monospace; letter-spacing: -.02em; color: var(--cyan); }
+    .via-out-big small { color: var(--muted); font: 600 11.5px/1.45 JetBrains Mono, monospace; letter-spacing: .04em; }
+    @media (max-width: 980px) { .tools-grid { grid-template-columns: 1fr; gap: 22px; } }
+    /* ===== 交互式全键盘地图 ===== */
+    .vk-shell { display: flex; flex-direction: column; gap: 12px; }
+    .vk-shell.is-fullscreen { position: fixed; inset: 0; z-index: 9999; padding: 22px 26px; background: var(--bg); overflow: auto; }
+    .vk-topbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .vk-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .vk-pill { padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-3); color: var(--muted); font: 600 12px/1 inherit; cursor: pointer; transition: all .15s ease; }
+    .vk-pill:hover { border-color: var(--cyan); color: var(--text); }
+    .vk-pill.active { background: var(--blue); border-color: var(--blue); color: #09090b; }
+    .vk-pill.vk-mod-pill.active { background: var(--violet); border-color: var(--violet); color: #09090b; }
+    .vk-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+    .vk-shell.is-fullscreen .vk-layout { grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; }
+    .vk-legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 11.5px; color: var(--muted); margin-bottom: 10px; }
+    .vk-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .vk-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+    .vk-dot.d-default { background: #3b82f6; }
+    .vk-dot.d-custom { background: #10b981; }
+    .vk-dot.d-conflict { background: #f59e0b; }
+    .vk-dot.d-ext { background: #ef4444; }
+    .vk-board-wrap { overflow-x: auto; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .vk-board { display: flex; flex-direction: column; gap: 7px; min-width: 740px; }
+    .vk-row { display: flex; gap: 6px; }
+    .vk-key { flex: var(--kw, 1) 0 0; min-width: 0; height: 54px; padding: 4px 3px; border: 1px solid var(--line); border-bottom-width: 2.5px; border-radius: 9px; background: var(--surface-3); color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; transition: transform .1s ease, border-color .15s ease, box-shadow .15s ease; }
+    .vk-shell.is-fullscreen .vk-key { height: 68px; border-radius: 11px; }
+    .vk-key:hover:not(.passive) { transform: translateY(-2px); border-color: var(--cyan); }
+    .vk-key.passive { opacity: .4; cursor: default; }
+    .vk-key .kcap { font: 700 12px/1 JetBrains Mono, monospace; color: var(--text); }
+    .vk-key .ksub { font-size: 9.5px; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; color: var(--muted); }
+    .vk-shell.is-fullscreen .vk-key .ksub { font-size: 11px; }
+    .vk-key.t-default { background: rgba(59,130,246,.14); border-color: rgba(59,130,246,.42); }
+    .vk-key.t-custom { background: rgba(16,185,129,.15); border-color: rgba(16,185,129,.45); }
+    .vk-key.t-conflict { background: rgba(245,158,11,.17); border-color: rgba(245,158,11,.55); }
+    .vk-key.t-ext { background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.48); }
+    .vk-key.mod-on { background: var(--violet); border-color: var(--violet); }
+    .vk-key.mod-on .kcap { color: #09090b; }
+    .vk-key.sel { outline: 2px solid var(--cyan); outline-offset: 1px; box-shadow: 0 0 0 4px rgba(118,228,247,.2); transform: translateY(-2px); }
+    .vk-bottom-pop { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 13px; background: var(--surface); }
+    .vk-bottom-pop.p-conflict { border-color: rgba(245,158,11,.6); }
+    .vk-bottom-pop.p-custom { border-color: rgba(16,185,129,.55); }
+    .vk-bottom-pop.p-ext { border-color: rgba(239,68,68,.55); }
+    .vk-pop-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .vk-pop-desc { font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .vk-pop-cmd { display: block; padding: 8px 10px; border-radius: 8px; background: var(--surface-3); color: var(--cyan); font: 500 11.5px/1.4 JetBrains Mono, monospace; overflow-x: auto; white-space: nowrap; }
+    .vk-aside { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 14px; max-height: 540px; overflow-y: auto; }
+    .vk-shell.is-fullscreen .vk-aside { max-height: calc(100vh - 110px); }
+    .vk-aside-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .vk-aside h4 { margin: 12px 0 6px; color: var(--faint); font: 700 10px/1.2 JetBrains Mono, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .vk-ditem { padding: 8px 10px; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-3); cursor: pointer; transition: border-color .15s ease; }
+    .vk-ditem:hover, .vk-ditem.active { border-color: var(--cyan); }
+    .vk-ditem .top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 700 11px/1.2 JetBrains Mono, monospace; margin-bottom: 3px; }
+    .vk-ditem .desc { font-size: 12px; font-weight: 600; color: var(--text); }
+    .vk-ditem code { display: block; margin-top: 2px; font: 500 10.5px/1.3 JetBrains Mono, monospace; color: var(--cyan); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (max-width: 1120px) { .vk-layout, .vk-shell.is-fullscreen .vk-layout { grid-template-columns: 1fr; } .vk-aside { max-height: none; } }
     .tool-panel { padding: 30px; border: 1px solid var(--line); border-radius: 22px; background: var(--card-bg); }
     .tool-panel .tool-panel-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
     .tool-panel .tool-panel-head .tool-ico { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-3); color: var(--cyan); font-size: 18px; }
@@ -1472,7 +1534,7 @@
         <a class="crumb" href="./layout.html">← 返回模拟版图专刊</a>
         <div class="eyebrow">Layout tools</div>
         <h1>版图<span class="gradient-text">工具箱。</span></h1>
-        <p>五个即开即用的本地工具：金属通流 via 估算、IR Drop &amp; EM 线宽估算、多电阻共质心拆解（含 SVG 阵列预览）、DBU/格点 Off-Grid 检查器，以及 IC618 快捷键速查与 `.cdsinit` 生成器。全部浏览器本地计算，不上传任何数据。</p>
+        <p>五个即开即用的本地工具：金属通流 via 估算、IR Drop &amp; EM 线宽估算、多电阻共质心拆解（含 SVG 阵列预览）、DBU/格点 Off-Grid 检查器，以及 IC618 交互式全键盘地图与 <code>.cdsinit</code> 生成器。全部浏览器本地计算，不上传任何数据。</p>
         <div class="page-meta">
           <span>RESISTOR MATCHING</span>
           <span>VIA CURRENT</span>
@@ -1522,7 +1584,7 @@
             <p class="tool-note">原理与均流规范见 <a href="/AnalogLayout-OS/06_Power_And_High_Current/03_electromigration/ir_drop_em_via_array">AnalogLayout OS · 06 IR Drop / EM / Via Array</a>。具体 R□ 与 Jmax 以目标工艺 DRM 为准。</p>
           </div>
 
-          <div class="tool-panel interactive-card reveal">
+          <div class="tool-panel interactive-card reveal span-full">
             <div class="tool-panel-head">
               <span class="tool-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg></span>
               <div><h3>电阻匹配计算器</h3><small>UNIT RESISTOR ARRAY</small></div>
@@ -1605,7 +1667,7 @@
             <p class="tool-note">排布含义：每路电阻拆成左右对称两段绕中心分布、两端补 dummy，消除一阶工艺梯度——原理见 <a href="./notes.html">技术笔记 N.01</a>。公式参数来自前两个电阻的实测拟合，替换为你的工艺数据即可复用。</p>
           </div>
 
-          <div class="tool-panel interactive-card reveal" id="gridTool">
+          <div class="tool-panel interactive-card reveal span-full" id="gridTool">
             <div class="tool-panel-head">
               <span class="tool-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg></span>
               <div><h3>格点吸附 &amp; DBU 检查器</h3><small>OFF-GRID &amp; DBU CHECKER · CASE-001</small></div>
@@ -1631,7 +1693,52 @@
             <p class="tool-note">⚠️ 纪律提醒：<b>实例原点 off-grid ≠ 内部几何违例</b>；在确认本 PDK 的真实 Mfg Grid 与 DRC deck 规则前，切勿批量强制吸附移动版图。</p>
           </div>
 
-          <div class="tool-panel interactive-card reveal" id="bindkeyTool">
+          <div class="tool-panel interactive-card reveal span-full" id="keyboardTool">
+            <div class="tool-panel-head">
+              <span class="tool-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="9" x2="6.01" y2="9"/><line x1="10" y1="9" x2="10.01" y2="9"/><line x1="14" y1="9" x2="14.01" y2="9"/><line x1="18" y1="9" x2="18.01" y2="9"/><line x1="7" y1="15" x2="17" y2="15"/></svg></span>
+              <div><h3>IC618 交互式全键盘地图（支持导入 bk.il 与全屏）</h3><small>FULL VISUAL KEYBOARD · LOCAL BK.IL IMPORT</small></div>
+            </div>
+            <p class="tool-desc">默认已载入实战导出的 <code>bk.il</code>（Layout 166 / Schematics 83 / Symbol 64 / Palette 41 / ViVA 51 条）。点击任意键帽，<b>下方弹出该键用途与一键复制</b>，<b>右侧窗口同步显示全部修饰组合与跨窗口冲突</b>；点击「导入 bk.il」可纯本地加载你自己的文件。</p>
+            <div class="vk-shell" id="vkShell">
+              <div class="vk-topbar">
+                <div class="vk-group" id="vkCtxGroup">
+                  <button type="button" class="vk-pill active" data-vctx="Layout">Layout 版图</button>
+                  <button type="button" class="vk-pill" data-vctx="Schematics">Schematics 原理图</button>
+                  <button type="button" class="vk-pill" data-vctx="Symbol">Symbol 符号</button>
+                  <button type="button" class="vk-pill" data-vctx="Palette">Palette 图层</button>
+                  <button type="button" class="vk-pill" data-vctx="vivaGraph">ViVA 波形</button>
+                </div>
+                <div class="vk-group" id="vkModGroup">
+                  <button type="button" class="vk-pill vk-mod-pill active" data-vmod="none">无修饰</button>
+                  <button type="button" class="vk-pill vk-mod-pill" data-vmod="shift">Shift</button>
+                  <button type="button" class="vk-pill vk-mod-pill" data-vmod="ctrl">Ctrl</button>
+                  <button type="button" class="vk-pill vk-mod-pill" data-vmod="cs">Ctrl+Shift</button>
+                </div>
+                <div class="vk-group">
+                  <input type="file" id="vkFileInput" accept=".il,.li,.txt" style="display:none">
+                  <button type="button" class="tool-btn-ghost" id="vkImportBtn">导入 bk.il</button>
+                  <button type="button" class="tool-btn-ghost" id="vkResetBtn" style="display:none">恢复内置</button>
+                  <button type="button" class="tool-btn-ghost active" id="vkFullBtn">⛶ 全屏键盘</button>
+                </div>
+              </div>
+              <div id="vkImportTip" style="display:none;color:var(--ok);font-size:12px;font-weight:600;"></div>
+              <div class="vk-layout">
+                <div>
+                  <div class="vk-legend">
+                    <span><i class="vk-dot d-default"></i>官方默认</span>
+                    <span><i class="vk-dot d-custom"></i>实战自定义</span>
+                    <span><i class="vk-dot d-conflict"></i>跨窗口冲突</span>
+                    <span><i class="vk-dot d-ext"></i>外部脚本依赖</span>
+                  </div>
+                  <div class="vk-board-wrap"><div class="vk-board" id="vkBoard"></div></div>
+                  <div class="vk-bottom-pop" id="vkBottomPop"></div>
+                </div>
+                <aside class="vk-aside" id="vkAside"></aside>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-panel interactive-card reveal span-full" id="bindkeyTool">
             <div class="tool-panel-head">
               <span class="tool-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="9" x2="6.01" y2="9"/><line x1="10" y1="9" x2="10.01" y2="9"/><line x1="14" y1="9" x2="14.01" y2="9"/><line x1="18" y1="9" x2="18.01" y2="9"/><line x1="7" y1="15" x2="17" y2="15"/></svg></span>
               <div><h3>IC618 快捷键速查 &amp; .cdsinit 生成器</h3><small>BINDKEYS STUDIO · VERIFIED IC6.1.8</small></div>
@@ -2084,6 +2191,163 @@
         } catch (e) {}
       });
       renderBkList();
+
+      // ----- 工具 #5: IC618 交互式全键盘地图（含全屏 + 导入 bk.il + 下方弹出 + 右侧详情） -----
+      (() => {
+        const shell = document.getElementById('vkShell');
+        const board = document.getElementById('vkBoard');
+        const pop = document.getElementById('vkBottomPop');
+        const aside = document.getElementById('vkAside');
+        const fullBtn = document.getElementById('vkFullBtn');
+        const importBtn = document.getElementById('vkImportBtn');
+        const resetBtn = document.getElementById('vkResetBtn');
+        const fileInput = document.getElementById('vkFileInput');
+        const importTip = document.getElementById('vkImportTip');
+        if (!shell || !board) return;
+
+        const ROWS = [
+          [{id:'ESC',d:'Esc',w:1},{id:'F1',d:'F1',w:1},{id:'F2',d:'F2',w:1},{id:'F3',d:'F3',w:1},{id:'F4',d:'F4',w:1},{id:'F5',d:'F5',w:1},{id:'F6',d:'F6',w:1},{id:'F7',d:'F7',w:1},{id:'F8',d:'F8',w:1},{id:'F9',d:'F9',w:1},{id:'F10',d:'F10',w:1},{id:'F11',d:'F11',w:1},{id:'F12',d:'F12',w:1},{id:'DELETE',d:'Del',w:1.25}],
+          [{id:'`',d:'`',w:1},{id:'1',d:'1',w:1},{id:'2',d:'2',w:1},{id:'3',d:'3',w:1},{id:'4',d:'4',w:1},{id:'5',d:'5',w:1},{id:'6',d:'6',w:1},{id:'7',d:'7',w:1},{id:'8',d:'8',w:1},{id:'9',d:'9',w:1},{id:'0',d:'0',w:1},{id:'-',d:'-',w:1},{id:'=',d:'=',w:1},{id:'BACKSPACE',d:'⌫',w:1.75}],
+          [{id:'TAB',d:'Tab',w:1.45},{id:'Q',d:'Q',w:1},{id:'W',d:'W',w:1},{id:'E',d:'E',w:1},{id:'R',d:'R',w:1},{id:'T',d:'T',w:1},{id:'Y',d:'Y',w:1},{id:'U',d:'U',w:1},{id:'I',d:'I',w:1},{id:'O',d:'O',w:1},{id:'P',d:'P',w:1},{id:'[',d:'[',w:1},{id:']',d:']',w:1},{id:'\\',d:'\\',w:1.3}],
+          [{id:'CAPS',d:'Caps',w:1.75,p:1},{id:'A',d:'A',w:1},{id:'S',d:'S',w:1},{id:'D',d:'D',w:1},{id:'F',d:'F',w:1},{id:'G',d:'G',w:1},{id:'H',d:'H',w:1},{id:'J',d:'J',w:1},{id:'K',d:'K',w:1},{id:'L',d:'L',w:1},{id:';',d:';',w:1},{id:"'",d:"'",w:1},{id:'ENTER',d:'Enter',w:2}],
+          [{id:'MS',d:'Shift',w:2.25,m:'shift'},{id:'Z',d:'Z',w:1},{id:'X',d:'X',w:1},{id:'C',d:'C',w:1},{id:'V',d:'V',w:1},{id:'B',d:'B',w:1},{id:'N',d:'N',w:1},{id:'M',d:'M',w:1},{id:',',d:',',w:1},{id:'.',d:'.',w:1},{id:'/',d:'/',w:1},{id:'UP',d:'↑',w:1.1},{id:'MSR',d:'Shift',w:1.4,m:'shift'}],
+          [{id:'MC',d:'Ctrl',w:1.5,m:'ctrl'},{id:'ALT',d:'Alt',w:1.2,p:1},{id:'SPACE',d:'Space',w:6.2},{id:'LEFT',d:'←',w:1.1},{id:'DOWN',d:'↓',w:1.1},{id:'RIGHT',d:'→',w:1.1},{id:'MCR',d:'Ctrl',w:1.55,m:'ctrl'}]
+        ];
+        const CTXS = ['Layout','Schematics','Symbol','Palette','vivaGraph'];
+        const MODS = [{id:'none',zh:'无修饰',en:'Base'},{id:'shift',zh:'Shift',en:'Shift'},{id:'ctrl',zh:'Ctrl',en:'Ctrl'},{id:'cs',zh:'Ctrl+Shift',en:'Ctrl+Shift'}];
+        let baseData = {}, customData = null, curCtx = 'Layout', curMod = 'none', selKey = 'S';
+
+        const active = () => customData || baseData;
+        const getE = (c, m, k) => active()?.[c]?.[m]?.[k] || null;
+        const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        const tText = (tag) => tag==='conflict'?'冲突预警':tag==='custom'?'实战自定义':tag==='ext'?'外部依赖':'官方默认';
+        const hiStr = (c, e) => `hiSetBindKey("${c}" "${e.raw}" "${e.cmd.replace(/\\/g,'\\\\').replace(/"/g,'\\"')}")`;
+
+        function renderVK() {
+          const en = isEnLang();
+          board.innerHTML = ROWS.map(row => `<div class="vk-row">${row.map(k => {
+            if (k.m) {
+              const on = (k.m==='shift' && (curMod==='shift'||curMod==='cs')) || (k.m==='ctrl' && (curMod==='ctrl'||curMod==='cs'));
+              return `<button type="button" class="vk-key${on?' mod-on':''}" style="--kw:${k.w}" data-vmodbtn="${k.m}"><span class="kcap">${k.d}</span></button>`;
+            }
+            const e = k.p ? null : getE(curCtx, curMod, k.id);
+            const cls = ['vk-key', k.p?'passive':'', e?'t-'+e.tag:'', selKey===k.id?'sel':''].filter(Boolean).join(' ');
+            const sub = e ? esc(en ? (e.en||e.zh) : (e.zh||e.en)) : '';
+            return `<button type="button" class="${cls}" style="--kw:${k.w}" data-vkid="${esc(k.id)}"><span class="kcap">${esc(k.d)}</span>${sub?`<span class="ksub">${sub}</span>`:''}</button>`;
+          }).join('')}</div>`).join('');
+
+          board.querySelectorAll('[data-vmodbtn]').forEach(b => b.addEventListener('click', () => {
+            const m = b.dataset.vmodbtn;
+            if (m === 'shift') curMod = curMod==='none'?'shift':curMod==='shift'?'none':curMod==='ctrl'?'cs':'ctrl';
+            else curMod = curMod==='none'?'ctrl':curMod==='ctrl'?'none':curMod==='shift'?'cs':'shift';
+            syncPills(); renderVK();
+          }));
+          board.querySelectorAll('[data-vkid]').forEach(b => b.addEventListener('click', () => {
+            if (b.classList.contains('passive')) return;
+            selKey = b.dataset.vkid;
+            renderVK();
+          }));
+
+          // Bottom popup
+          const e = getE(curCtx, curMod, selKey);
+          const pfx = curMod==='shift'?'Shift + ':curMod==='ctrl'?'Ctrl + ':curMod==='cs'?'Ctrl + Shift + ':'';
+          pop.className = 'vk-bottom-pop' + (e ? ' p-' + e.tag : '');
+          if (e) {
+            const cmdLine = hiStr(curCtx, e);
+            pop.innerHTML = `<div class="vk-pop-head"><kbd class="bk-kbd">${esc(pfx + selKey)}</kbd><span class="badge-pill badge-${e.tag==='conflict'?'warn':e.tag==='ext'?'err':'ok'}">${tText(e.tag)}</span><span style="color:var(--faint);font:600 11px JetBrains Mono,monospace;">${curCtx}</span><button type="button" class="tool-btn-ghost" id="vkCopyOne" style="margin-left:auto;">复制 hiSetBindKey</button></div><div class="vk-pop-desc">${esc(en?(e.en||e.zh):(e.zh||e.en))}</div><code class="vk-pop-cmd">${esc(cmdLine)}</code>`;
+            document.getElementById('vkCopyOne').addEventListener('click', async (ev) => {
+              try { await navigator.clipboard.writeText(cmdLine); ev.target.textContent = '已复制 ✓'; setTimeout(() => ev.target.textContent = '复制 hiSetBindKey', 1300); } catch {}
+            });
+          } else {
+            pop.innerHTML = `<div class="vk-pop-head"><kbd class="bk-kbd">${esc(pfx + selKey)}</kbd><span class="badge-pill">未绑定</span></div><div style="color:var(--muted);font-size:12.5px;">当前组合下无绑定，请在右侧窗口查看该键的其他修饰组合或跨窗口用途。</div>`;
+          }
+
+          // Right inspector
+          const modItems = MODS.map(m => {
+            const me = getE(curCtx, m.id, selKey);
+            return `<div class="vk-ditem${m.id===curMod?' active':''}" data-pickmod="${m.id}"><div class="top"><span>${en?m.en:m.zh} + ${esc(selKey)}</span>${me?`<span class="badge-pill badge-${me.tag==='conflict'?'warn':me.tag==='ext'?'err':'ok'}">${tText(me.tag)}</span>`:''}</div>${me?`<div class="desc">${esc(en?(me.en||me.zh):(me.zh||me.en))}</div><code>${esc(me.cmd)}</code>`:'<div style="color:var(--faint);font-size:11px;">— 未绑定 —</div>'}</div>`;
+          }).join('');
+          const ctxItems = CTXS.map(c => {
+            const ce = getE(c, curMod, selKey);
+            return `<div class="vk-ditem${c===curCtx?' active':''}" data-pickctx="${c}"><div class="top"><span>${c}</span>${ce?`<span class="badge-pill badge-${ce.tag==='conflict'?'warn':ce.tag==='ext'?'err':'ok'}">${tText(ce.tag)}</span>`:''}</div>${ce?`<div class="desc">${esc(en?(ce.en||ce.zh):(ce.zh||ce.en))}</div><code>${esc(ce.cmd)}</code>`:'<div style="color:var(--faint);font-size:11px;">— 未绑定 —</div>'}</div>`;
+          }).join('');
+          aside.innerHTML = `<div class="vk-aside-head"><span>按键用途详情</span><kbd class="bk-kbd">${esc(selKey)}</kbd></div><h4>${curCtx} 全部修饰组合</h4>${modItems}<h4>跨窗口用途对比</h4>${ctxItems}`;
+          aside.querySelectorAll('[data-pickmod]').forEach(el => el.addEventListener('click', () => { curMod = el.dataset.pickmod; syncPills(); renderVK(); }));
+          aside.querySelectorAll('[data-pickctx]').forEach(el => el.addEventListener('click', () => { curCtx = el.dataset.pickctx; syncPills(); renderVK(); }));
+        }
+
+        function syncPills() {
+          document.querySelectorAll('#vkCtxGroup .vk-pill').forEach(p => p.classList.toggle('active', p.dataset.vctx === curCtx));
+          document.querySelectorAll('#vkModGroup .vk-pill').forEach(p => p.classList.toggle('active', p.dataset.vmod === curMod));
+        }
+        document.querySelectorAll('#vkCtxGroup .vk-pill').forEach(p => p.addEventListener('click', () => { curCtx = p.dataset.vctx; syncPills(); renderVK(); }));
+        document.querySelectorAll('#vkModGroup .vk-pill').forEach(p => p.addEventListener('click', () => { curMod = p.dataset.vmod; syncPills(); renderVK(); }));
+
+        fullBtn.addEventListener('click', () => {
+          const on = shell.classList.toggle('is-fullscreen');
+          fullBtn.textContent = on ? '退出全屏 (Esc)' : '⛶ 全屏键盘';
+        });
+        window.addEventListener('keydown', (e) => {
+          if (e.target && ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+          if (e.key === 'Escape' && shell.classList.contains('is-fullscreen')) {
+            shell.classList.remove('is-fullscreen'); fullBtn.textContent = '⛶ 全屏键盘'; return;
+          }
+          if (!shell.classList.contains('is-fullscreen')) return;
+          const map = { Escape:'ESC', Backspace:'BACKSPACE', Delete:'DELETE', Enter:'ENTER', Tab:'TAB', ' ':'SPACE', ArrowUp:'UP', ArrowDown:'DOWN', ArrowLeft:'LEFT', ArrowRight:'RIGHT' };
+          const kid = map[e.key] || (e.key.length===1 ? e.key.toUpperCase() : '');
+          if (kid) { curMod = e.ctrlKey && e.shiftKey ? 'cs' : e.ctrlKey ? 'ctrl' : e.shiftKey ? 'shift' : 'none'; selKey = kid; syncPills(); renderVK(); }
+        });
+
+        // Parse local bk.il
+        function parseBk(txt) {
+          const res = { Layout:{none:{},shift:{},ctrl:{},cs:{}}, Schematics:{none:{},shift:{},ctrl:{},cs:{}}, Symbol:{none:{},shift:{},ctrl:{},cs:{}}, Palette:{none:{},shift:{},ctrl:{},cs:{}}, vivaGraph:{none:{},shift:{},ctrl:{},cs:{}} };
+          const add = (c, raw, cmd) => {
+            if (!cmd || raw.includes(' EF') || raw.includes('Btn') || raw.includes('Draw')) return;
+            const m = raw.includes('Ctrl') && raw.includes('Shift') ? 'cs' : raw.includes('Ctrl') ? 'ctrl' : raw.includes('Shift') ? 'shift' : 'none';
+            const km = raw.match(/<Key>(.+)$/);
+            let kid = (km ? km[1] : raw.replace(/\b(Ctrl|Shift|Alt|Meta)\b/g,'')).trim();
+            const al = {Escape:'ESC',BackSpace:'BACKSPACE',Delete:'DELETE',Return:'ENTER',Tab:'TAB',space:'SPACE',Up:'UP',Down:'DOWN',Left:'LEFT',Right:'RIGHT'};
+            kid = al[kid] || kid.toUpperCase();
+            if (!res[c]) res[c] = {none:{},shift:{},ctrl:{},cs:{}};
+            const old = baseData?.[c]?.[m]?.[kid];
+            const zh = old && old.cmd.split('(')[0] === cmd.split('(')[0] ? old.zh : cmd.replace(/\(.*/,'').slice(0,12);
+            const en = old && old.cmd.split('(')[0] === cmd.split('(')[0] ? old.en : cmd.replace(/\(.*/,'').slice(0,14);
+            res[c][m][kid] = { raw, cmd, zh, en, tag: 'custom' };
+          };
+          let idx = 0;
+          while (true) {
+            const p = txt.indexOf('hiSetBindKeys(', idx);
+            if (p === -1) break;
+            const hm = txt.slice(p).match(/^hiSetBindKeys\(\s*"([^"]+)"\s*list\(/);
+            if (!hm) { idx = p + 14; continue; }
+            const app = hm[1];
+            let pos = p + hm[0].length, dep = 1, inS = false, es = false, st = pos;
+            while (pos < txt.length && dep > 0) {
+              const ch = txt[pos];
+              if (inS) { if (es) es = false; else if (ch==='\\') es = true; else if (ch==='"') inS = false; }
+              else { if (ch===';') { const nl = txt.indexOf('\n', pos); pos = nl===-1?txt.length:nl; continue; } if (ch==='"') inS=true; else if (ch==='(') dep++; else if (ch===')') dep--; }
+              pos++;
+            }
+            const body = txt.slice(st, pos - 1);
+            const re = /list\(\s*"((?:\\.|[^"])*)"\s+"((?:\\.|[^"])*)"/g;
+            let em; while ((em = re.exec(body)) !== null) add(app, em[1], em[2].replace(/\\"/g,'"').replace(/\\t/g,' ').trim());
+            idx = pos;
+          }
+          const sr = /hiSetBindKey\(\s*"([^"]+)"\s+"((?:\\.|[^"])*)"\s+"((?:\\.|[^"])*)"\s*\)/g;
+          let sm; while ((sm = sr.exec(txt)) !== null) add(sm[1], sm[2], sm[3].replace(/\\"/g,'"').trim());
+          return res;
+        }
+        importBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (ev) => {
+          const f = ev.target.files?.[0]; if (!f) return;
+          const rd = new FileReader();
+          rd.onload = () => { customData = parseBk(String(rd.result||'')); importTip.style.display='block'; importTip.textContent = `已本地导入：${f.name}（纯浏览器解析，不上传）`; resetBtn.style.display='inline-block'; renderVK(); };
+          rd.readAsText(f);
+        });
+        resetBtn.addEventListener('click', () => { customData = null; fileInput.value=''; importTip.style.display='none'; resetBtn.style.display='none'; renderVK(); });
+
+        fetch('./assets/data/bk_full_map.json').then(r => r.json()).then(d => { baseData = d; renderVK(); }).catch(() => renderVK());
+      })();
 
       function calcIrDrop() {
         const I = Math.max(0, parseFloat(document.getElementById('irI').value) || 0); // mA
